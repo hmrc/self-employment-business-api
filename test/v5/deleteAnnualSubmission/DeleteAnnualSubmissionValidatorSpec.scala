@@ -14,16 +14,15 @@
  * limitations under the License.
  */
 
-package v5.deleteAnnualSubmission.def1
+package v5.deleteAnnualSubmission
 
 import api.models.domain.{BusinessId, Nino, TaxYear}
 import api.models.errors.*
 import api.utils.UnitSpec
 import config.MockSeBusinessConfig
-import v5.deleteAnnualSubmission.def1.model.request.Def1_DeleteAnnualSubmissionRequestData
 import v5.deleteAnnualSubmission.model.request.DeleteAnnualSubmissionRequestData
 
-class Def1_DeleteAnnualSubmissionValidatorSpec extends UnitSpec with MockSeBusinessConfig {
+class DeleteAnnualSubmissionValidatorSpec extends UnitSpec with MockSeBusinessConfig {
 
   private implicit val correlationId: String = "1234"
 
@@ -36,7 +35,7 @@ class Def1_DeleteAnnualSubmissionValidatorSpec extends UnitSpec with MockSeBusin
   private val parsedTaxYear    = TaxYear.fromMtd(validTaxYear)
 
   private def validator(nino: String, businessId: String, taxYear: String) =
-    new Def1_DeleteAnnualSubmissionValidator(nino, businessId, taxYear)
+    new DeleteAnnualSubmissionValidator(nino, businessId, taxYear)
 
   "validator" should {
     "return the parsed domain object" when {
@@ -45,7 +44,7 @@ class Def1_DeleteAnnualSubmissionValidatorSpec extends UnitSpec with MockSeBusin
           validator(validNino, validBusinessId, validTaxYear).validateAndWrapResult()
 
         result shouldBe Right(
-          Def1_DeleteAnnualSubmissionRequestData(parsedNino, parsedBusinessId, parsedTaxYear)
+          DeleteAnnualSubmissionRequestData(parsedNino, parsedBusinessId, parsedTaxYear)
         )
       }
     }

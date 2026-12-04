@@ -24,7 +24,6 @@ import config.MockSeBusinessFeatureSwitches
 import org.scalamock.handlers.CallHandler
 import play.api.libs.json.JsObject
 import uk.gov.hmrc.http.StringContextOps
-import v5.deleteAnnualSubmission.def1.model.request.Def1_DeleteAnnualSubmissionRequestData
 import v5.deleteAnnualSubmission.model.request.DeleteAnnualSubmissionRequestData
 
 import scala.concurrent.Future
@@ -117,7 +116,7 @@ class DeleteAnnualSubmissionConnectorSpec extends ConnectorSpec with MockSeBusin
       appConfig = mockAppConfig
     )
 
-    val request: DeleteAnnualSubmissionRequestData = Def1_DeleteAnnualSubmissionRequestData(
+    val request: DeleteAnnualSubmissionRequestData = DeleteAnnualSubmissionRequestData(
       nino = Nino(nino),
       taxYear = taxYear,
       businessId = BusinessId(businessId)

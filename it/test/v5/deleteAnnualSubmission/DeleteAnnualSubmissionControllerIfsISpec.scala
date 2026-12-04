@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v5.deleteAnnualSubmission.def1
+package v5.deleteAnnualSubmission
 
 import api.models.errors.*
 import api.services.{AuditStub, AuthStub, MtdIdLookupStub}

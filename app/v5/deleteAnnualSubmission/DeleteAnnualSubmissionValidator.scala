@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v5.deleteAnnualSubmission.def1
+package v5.deleteAnnualSubmission
 
 import api.controllers.validators.Validator
 import api.controllers.validators.resolvers.{ResolveBusinessId, ResolveDetailedTaxYear, ResolveNino}
@@ -22,10 +22,9 @@ import api.models.errors.MtdError
 import cats.data.Validated
 import cats.implicits.*
 import config.SeBusinessConfig
-import v5.deleteAnnualSubmission.def1.model.request.Def1_DeleteAnnualSubmissionRequestData
 import v5.deleteAnnualSubmission.model.request.DeleteAnnualSubmissionRequestData
 
-class Def1_DeleteAnnualSubmissionValidator(
+class DeleteAnnualSubmissionValidator(
     nino: String,
     businessId: String,
     taxYear: String
@@ -39,6 +38,6 @@ class Def1_DeleteAnnualSubmissionValidator(
       ResolveNino(nino),
       ResolveBusinessId(businessId),
       resolveTaxYear(taxYear)
-    ).mapN(Def1_DeleteAnnualSubmissionRequestData.apply)
+    ).mapN(DeleteAnnualSubmissionRequestData.apply)
 
 }
