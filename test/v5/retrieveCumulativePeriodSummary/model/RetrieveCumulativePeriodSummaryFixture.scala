@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 
-package v5.retrieveCumulativePeriodSummary.def1.model
+package v5.retrieveCumulativePeriodSummary.model
 
 import play.api.libs.json.{JsValue, Json}
 
-trait Def1_RetrieveCumulativePeriodSummaryFixture {
+trait RetrieveCumulativePeriodSummaryFixture {
 
   val nino       = "AA111111A"
   val businessId = "id"

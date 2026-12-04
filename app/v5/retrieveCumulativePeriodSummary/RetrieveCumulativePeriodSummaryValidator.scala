@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v5.retrieveCumulativePeriodSummary.def1
+package v5.retrieveCumulativePeriodSummary
 
 import api.controllers.validators.Validator
 import api.controllers.validators.resolvers.{ResolveBusinessId, ResolveDetailedTaxYear, ResolveNino}
@@ -22,10 +22,9 @@ import api.models.domain.TaxYear
 import api.models.errors.MtdError
 import cats.data.Validated
 import cats.implicits.catsSyntaxTuple3Semigroupal
-import v5.retrieveCumulativePeriodSummary.def1.model.request.Def1_RetrieveCumulativePeriodSummaryRequestData
 import v5.retrieveCumulativePeriodSummary.model.request.RetrieveCumulativePeriodSummaryRequestData
 
-class Def1_RetrieveCumulativePeriodSummaryValidator(nino: String, businessId: String, taxYear: String)
+class RetrieveCumulativePeriodSummaryValidator(nino: String, businessId: String, taxYear: String)
     extends Validator[RetrieveCumulativePeriodSummaryRequestData] {
 
   private lazy val resolveTaxYear = ResolveDetailedTaxYear(TaxYear.starting(2025))
@@ -35,7 +34,7 @@ class Def1_RetrieveCumulativePeriodSummaryValidator(nino: String, businessId: St
       ResolveNino(nino),
       ResolveBusinessId(businessId),
       resolveTaxYear(taxYear)
-    ).mapN(Def1_RetrieveCumulativePeriodSummaryRequestData.apply)
+    ).mapN(RetrieveCumulativePeriodSummaryRequestData.apply)
   }
 
 }

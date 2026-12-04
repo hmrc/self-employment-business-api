@@ -37,10 +37,10 @@ class RetrieveCumulativePeriodSummaryConnector @Inject() (val http: HttpClientV2
       correlationId: String): Future[DownstreamOutcome[RetrieveCumulativePeriodSummaryResponse]] = {
 
     import request.*
-    import schema.*
 
     val downstreamUri =
-      HipUri[DownstreamResp](s"itsa/income-tax/v1/${taxYear.asTysDownstream}/self-employments/periodic-summary-detail/$nino/$businessId")
+      HipUri[RetrieveCumulativePeriodSummaryResponse](
+        s"itsa/income-tax/v1/${taxYear.asTysDownstream}/self-employments/periodic-summary-detail/$nino/$businessId")
 
     get(downstreamUri)
   }

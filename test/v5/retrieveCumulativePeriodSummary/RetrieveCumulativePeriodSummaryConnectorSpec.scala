@@ -20,10 +20,8 @@ import api.connectors.{ConnectorSpec, DownstreamOutcome}
 import api.models.domain.{BusinessId, Nino, TaxYear}
 import api.models.outcomes.ResponseWrapper
 import uk.gov.hmrc.http.StringContextOps
-import v5.retrieveCumulativePeriodSummary.def1.model.request.Def1_RetrieveCumulativePeriodSummaryRequestData
-import v5.retrieveCumulativePeriodSummary.def1.model.response.{Def1_RetrieveCumulativePeriodSummaryResponse, Def1_Retrieve_PeriodDates}
 import v5.retrieveCumulativePeriodSummary.model.request.RetrieveCumulativePeriodSummaryRequestData
-import v5.retrieveCumulativePeriodSummary.model.response.RetrieveCumulativePeriodSummaryResponse
+import v5.retrieveCumulativePeriodSummary.model.response.{RetrieveCumulativePeriodSummaryResponse, Retrieve_PeriodDates}
 
 import scala.concurrent.Future
 
@@ -35,8 +33,8 @@ class RetrieveCumulativePeriodSummaryConnectorSpec extends ConnectorSpec {
   private val fromDate   = "2025-07-08"
   private val toDate     = "2025-09-10"
 
-  private val def1Response: RetrieveCumulativePeriodSummaryResponse = Def1_RetrieveCumulativePeriodSummaryResponse(
-    Def1_Retrieve_PeriodDates(fromDate, toDate),
+  private val def1Response: RetrieveCumulativePeriodSummaryResponse = RetrieveCumulativePeriodSummaryResponse(
+    Retrieve_PeriodDates(fromDate, toDate),
     None,
     None,
     None
@@ -53,7 +51,7 @@ class RetrieveCumulativePeriodSummaryConnectorSpec extends ConnectorSpec {
 
         willGet(expectedDownstreamUrl).returns(Future.successful(outcome))
 
-        val request: RetrieveCumulativePeriodSummaryRequestData = Def1_RetrieveCumulativePeriodSummaryRequestData(nino, businessId, taxYear)
+        val request: RetrieveCumulativePeriodSummaryRequestData                = RetrieveCumulativePeriodSummaryRequestData(nino, businessId, taxYear)
         val result: DownstreamOutcome[RetrieveCumulativePeriodSummaryResponse] = await(connector.retrieveCumulativePeriodSummary(request))
         result.shouldBe(outcome)
       }

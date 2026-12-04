@@ -14,25 +14,25 @@
  * limitations under the License.
  */
 
-package v5.retrieveCumulativePeriodSummary.def1.model.response
+package v5.retrieveCumulativePeriodSummary.model.response
 
 import api.config.MockAppConfig
 import api.utils.UnitSpec
 import play.api.libs.json.Json
-import v5.retrieveCumulativePeriodSummary.def1.model.Def1_RetrieveCumulativePeriodSummaryFixture
+import v5.retrieveCumulativePeriodSummary.model.RetrieveCumulativePeriodSummaryFixture
 
-class Def1_RetrieveCumulativePeriodSummaryResponseSpec extends UnitSpec with MockAppConfig with Def1_RetrieveCumulativePeriodSummaryFixture {
+class RetrieveCumulativePeriodSummaryResponseSpec extends UnitSpec with MockAppConfig with RetrieveCumulativePeriodSummaryFixture {
 
   "round trip" should {
     "return mtd json" when {
       "passed valid full downstream json" in {
-        Json.toJson(def1_DownstreamFullJson.as[Def1_RetrieveCumulativePeriodSummaryResponse]).shouldBe(def1_MtdFullJson)
+        Json.toJson(def1_DownstreamFullJson.as[RetrieveCumulativePeriodSummaryResponse]).shouldBe(def1_MtdFullJson)
       }
       "passed valid consolidated downstream json" in {
-        Json.toJson(def1_DownstreamConsolidatedJson.as[Def1_RetrieveCumulativePeriodSummaryResponse]).shouldBe(def1_MtdConsolidatedJson)
+        Json.toJson(def1_DownstreamConsolidatedJson.as[RetrieveCumulativePeriodSummaryResponse]).shouldBe(def1_MtdConsolidatedJson)
       }
       "passed valid minimal downstream json" in {
-        Json.toJson(def1_DownstreamMinimalJson.as[Def1_RetrieveCumulativePeriodSummaryResponse]).shouldBe(def1_MtdMinimalJson)
+        Json.toJson(def1_DownstreamMinimalJson.as[RetrieveCumulativePeriodSummaryResponse]).shouldBe(def1_MtdMinimalJson)
       }
     }
   }

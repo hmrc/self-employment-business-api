@@ -17,12 +17,5 @@
 package v5.retrieveCumulativePeriodSummary.model.request
 
 import api.models.domain.{BusinessId, Nino, TaxYear}
-import v5.retrieveCumulativePeriodSummary.RetrieveCumulativePeriodSummarySchema
 
-trait RetrieveCumulativePeriodSummaryRequestData {
-  def nino: Nino
-  def businessId: BusinessId
-  def taxYear: TaxYear
-
-  val schema: RetrieveCumulativePeriodSummarySchema
-}
+case class RetrieveCumulativePeriodSummaryRequestData(nino: Nino, businessId: BusinessId, taxYear: TaxYear)

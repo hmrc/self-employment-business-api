@@ -14,15 +14,14 @@
  * limitations under the License.
  */
 
-package v5.retrieveCumulativePeriodSummary.def1
+package v5.retrieveCumulativePeriodSummary
 
 import api.models.domain.{BusinessId, Nino, TaxYear}
 import api.models.errors.*
 import api.utils.UnitSpec
-import v5.retrieveCumulativePeriodSummary.def1.model.request.Def1_RetrieveCumulativePeriodSummaryRequestData
 import v5.retrieveCumulativePeriodSummary.model.request.RetrieveCumulativePeriodSummaryRequestData
 
-class Def1_RetrieveCumulativePeriodSummaryValidatorSpec extends UnitSpec {
+class RetrieveCumulativePeriodSummaryValidatorSpec extends UnitSpec {
 
   private implicit val correlationId: String = "1234"
 
@@ -35,7 +34,7 @@ class Def1_RetrieveCumulativePeriodSummaryValidatorSpec extends UnitSpec {
   private val parsedTaxYear    = TaxYear.fromMtd(validTaxYear)
 
   private def validator(nino: String, businessId: String, taxYear: String) =
-    new Def1_RetrieveCumulativePeriodSummaryValidator(nino, businessId, taxYear)
+    new RetrieveCumulativePeriodSummaryValidator(nino, businessId, taxYear)
 
   "validator()" should {
     "return the parsed domain object" when {
@@ -43,7 +42,7 @@ class Def1_RetrieveCumulativePeriodSummaryValidatorSpec extends UnitSpec {
         val result: Either[ErrorWrapper, RetrieveCumulativePeriodSummaryRequestData] =
           validator(validNino, validBusinessId, validTaxYear).validateAndWrapResult()
 
-        result.shouldBe(Right(Def1_RetrieveCumulativePeriodSummaryRequestData(parsedNino, parsedBusinessId, parsedTaxYear)))
+        result.shouldBe(Right(RetrieveCumulativePeriodSummaryRequestData(parsedNino, parsedBusinessId, parsedTaxYear)))
       }
     }
 

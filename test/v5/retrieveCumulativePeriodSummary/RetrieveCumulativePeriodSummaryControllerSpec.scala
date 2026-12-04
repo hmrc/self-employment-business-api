@@ -23,9 +23,8 @@ import api.models.outcomes.ResponseWrapper
 import play.api.Configuration
 import play.api.libs.json.{JsValue, Json}
 import play.api.mvc.Result
-import v5.retrieveCumulativePeriodSummary.def1.model.request.Def1_RetrieveCumulativePeriodSummaryRequestData
-import v5.retrieveCumulativePeriodSummary.def1.model.response.{Def1_RetrieveCumulativePeriodSummaryResponse, Def1_Retrieve_PeriodDates}
-import v5.retrieveCumulativePeriodSummary.model.response.RetrieveCumulativePeriodSummaryResponse
+import v5.retrieveCumulativePeriodSummary.model.request.RetrieveCumulativePeriodSummaryRequestData
+import v5.retrieveCumulativePeriodSummary.model.response.{RetrieveCumulativePeriodSummaryResponse, Retrieve_PeriodDates}
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -76,11 +75,11 @@ class RetrieveCumulativePeriodSummaryControllerSpec
 
   private trait Test extends ControllerTest {
 
-    val requestData: Def1_RetrieveCumulativePeriodSummaryRequestData =
-      Def1_RetrieveCumulativePeriodSummaryRequestData(Nino(validNino), BusinessId(businessId), TaxYear.fromMtd(taxYear))
+    val requestData: RetrieveCumulativePeriodSummaryRequestData =
+      RetrieveCumulativePeriodSummaryRequestData(Nino(validNino), BusinessId(businessId), TaxYear.fromMtd(taxYear))
 
-    val responseBody: RetrieveCumulativePeriodSummaryResponse = Def1_RetrieveCumulativePeriodSummaryResponse(
-      periodDates = Def1_Retrieve_PeriodDates("2025-10-01", "2026-01-01"),
+    val responseBody: RetrieveCumulativePeriodSummaryResponse = RetrieveCumulativePeriodSummaryResponse(
+      periodDates = Retrieve_PeriodDates("2025-10-01", "2026-01-01"),
       periodIncome = None,
       periodExpenses = None,
       periodDisallowableExpenses = None

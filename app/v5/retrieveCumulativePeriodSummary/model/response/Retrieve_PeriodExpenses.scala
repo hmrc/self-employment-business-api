@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-package v5.retrieveCumulativePeriodSummary.def1.model.response
+package v5.retrieveCumulativePeriodSummary.model.response
 
 import play.api.libs.functional.syntax.*
 import play.api.libs.json.{JsPath, Json, OWrites, Reads}
 
-case class Def1_Retrieve_PeriodExpenses(
+case class Retrieve_PeriodExpenses(
     consolidatedExpenses: Option[BigDecimal],
     costOfGoods: Option[BigDecimal],
     paymentsToSubcontractors: Option[BigDecimal],
@@ -58,9 +58,9 @@ case class Def1_Retrieve_PeriodExpenses(
 
 }
 
-object Def1_Retrieve_PeriodExpenses {
+object Retrieve_PeriodExpenses {
 
-  implicit val reads: Reads[Def1_Retrieve_PeriodExpenses] = (
+  implicit val reads: Reads[Retrieve_PeriodExpenses] = (
     (JsPath \ "consolidatedExpenses").readNullable[BigDecimal] and
       (JsPath \ "costOfGoods" \ "amount").readNullable[BigDecimal] and
       (JsPath \ "constructionIndustryScheme" \ "amount").readNullable[BigDecimal] and
@@ -77,7 +77,7 @@ object Def1_Retrieve_PeriodExpenses {
       (JsPath \ "professionalFees" \ "amount").readNullable[BigDecimal] and
       (JsPath \ "depreciation" \ "amount").readNullable[BigDecimal] and
       (JsPath \ "other" \ "amount").readNullable[BigDecimal]
-  )(Def1_Retrieve_PeriodExpenses.apply)
+  )(Retrieve_PeriodExpenses.apply)
 
-  implicit val writes: OWrites[Def1_Retrieve_PeriodExpenses] = Json.writes
+  implicit val writes: OWrites[Retrieve_PeriodExpenses] = Json.writes
 }

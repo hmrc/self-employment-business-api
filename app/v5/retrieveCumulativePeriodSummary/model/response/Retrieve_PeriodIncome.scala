@@ -14,12 +14,14 @@
  * limitations under the License.
  */
 
-package v5.retrieveCumulativePeriodSummary.def1.model.response
+package v5.retrieveCumulativePeriodSummary.model.response
 
 import play.api.libs.json.{Json, OFormat}
 
-case class Def1_Retrieve_PeriodDates(periodStartDate: String, periodEndDate: String)
+case class Retrieve_PeriodIncome(turnover: Option[BigDecimal], other: Option[BigDecimal], taxTakenOffTradingIncome: Option[BigDecimal]) {
+  def isEmptyObject: Boolean = turnover.isEmpty && other.isEmpty && taxTakenOffTradingIncome.isEmpty
+}
 
-object Def1_Retrieve_PeriodDates {
-  implicit val format: OFormat[Def1_Retrieve_PeriodDates] = Json.format
+object Retrieve_PeriodIncome {
+  implicit val format: OFormat[Retrieve_PeriodIncome] = Json.format
 }

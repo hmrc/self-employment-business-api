@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v5.retrieveCumulativePeriodSummary.def1
+package v5.retrieveCumulativePeriodSummary
 
 import api.models.errors.*
 import api.services.{AuditStub, AuthStub, MtdIdLookupStub}
@@ -27,7 +27,7 @@ import play.api.libs.ws.{WSRequest, WSResponse}
 import play.api.test.Helpers.AUTHORIZATION
 import stubs.BaseDownstreamStub
 
-class Def1_RetrieveCumulativePeriodSummaryISpec extends IntegrationBaseSpec {
+class RetrieveCumulativePeriodSummaryISpec extends IntegrationBaseSpec {
 
   "calling the 'Retrieve a Self-Employment Cumulative Period Summary' endpoint" should {
     "return a 200 status code" when {

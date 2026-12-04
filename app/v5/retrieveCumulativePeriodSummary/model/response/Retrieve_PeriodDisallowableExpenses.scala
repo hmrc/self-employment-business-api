@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-package v5.retrieveCumulativePeriodSummary.def1.model.response
+package v5.retrieveCumulativePeriodSummary.model.response
 
 import play.api.libs.functional.syntax.*
 import play.api.libs.json.{JsPath, Json, OWrites, Reads}
 
-case class Def1_Retrieve_PeriodDisallowableExpenses(
+case class Retrieve_PeriodDisallowableExpenses(
     costOfGoodsDisallowable: Option[BigDecimal],
     paymentsToSubcontractorsDisallowable: Option[BigDecimal],
     wagesAndStaffCostsDisallowable: Option[BigDecimal],
@@ -56,9 +56,9 @@ case class Def1_Retrieve_PeriodDisallowableExpenses(
 
 }
 
-object Def1_Retrieve_PeriodDisallowableExpenses {
+object Retrieve_PeriodDisallowableExpenses {
 
-  implicit val reads: Reads[Def1_Retrieve_PeriodDisallowableExpenses] = (
+  implicit val reads: Reads[Retrieve_PeriodDisallowableExpenses] = (
     (JsPath \ "costOfGoods" \ "disallowableAmount").readNullable[BigDecimal] and
       (JsPath \ "constructionIndustryScheme" \ "disallowableAmount").readNullable[BigDecimal] and
       (JsPath \ "staffCosts" \ "disallowableAmount").readNullable[BigDecimal] and
@@ -74,7 +74,7 @@ object Def1_Retrieve_PeriodDisallowableExpenses {
       (JsPath \ "professionalFees" \ "disallowableAmount").readNullable[BigDecimal] and
       (JsPath \ "depreciation" \ "disallowableAmount").readNullable[BigDecimal] and
       (JsPath \ "other" \ "disallowableAmount").readNullable[BigDecimal]
-  )(Def1_Retrieve_PeriodDisallowableExpenses.apply)
+  )(Retrieve_PeriodDisallowableExpenses.apply)
 
-  implicit val writes: OWrites[Def1_Retrieve_PeriodDisallowableExpenses] = Json.writes
+  implicit val writes: OWrites[Retrieve_PeriodDisallowableExpenses] = Json.writes
 }
