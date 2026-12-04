@@ -14,15 +14,15 @@
  * limitations under the License.
  */
 
-package v5.listPeriodSummaries.def1.model.response
+package v5.listPeriodSummaries.model.response
 
 import api.utils.UnitSpec
 import play.api.libs.json.Json
 
-class Def1_PeriodDetailsSpec extends UnitSpec {
+class PeriodDetailsSpec extends UnitSpec {
 
   private val model =
-    Def1_PeriodDetails(
+    PeriodDetails(
       periodId = "2020-01-01_2020-02-02",
       periodStartDate = "2020-01-01",
       periodEndDate = "2020-02-02"
@@ -42,7 +42,7 @@ class Def1_PeriodDetailsSpec extends UnitSpec {
             |}
             |""".stripMargin
         )
-        .as[Def1_PeriodDetails]
+        .as[PeriodDetails]
         .shouldBe(model)
     }
   }

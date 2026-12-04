@@ -20,8 +20,6 @@ import api.connectors.ConnectorSpec
 import api.models.domain.{BusinessId, Nino, TaxYear}
 import api.models.outcomes.ResponseWrapper
 import uk.gov.hmrc.http.StringContextOps
-import v5.listPeriodSummaries.def1.model.request.Def1_ListPeriodSummariesRequestData
-import v5.listPeriodSummaries.def1.model.response.{Def1_ListPeriodSummariesResponse, Def1_PeriodDetails}
 import v5.listPeriodSummaries.model.request.ListPeriodSummariesRequestData
 import v5.listPeriodSummaries.model.response.{ListPeriodSummariesResponse, PeriodDetails}
 
@@ -34,9 +32,9 @@ class ListPeriodSummariesConnectorSpec extends ConnectorSpec {
   val tysTaxYear: String = "2024-25"
   val taxYear: String    = "2022-23"
 
-  val response: ListPeriodSummariesResponse[PeriodDetails] = Def1_ListPeriodSummariesResponse(
+  val response: ListPeriodSummariesResponse[PeriodDetails] = ListPeriodSummariesResponse(
     Seq(
-      Def1_PeriodDetails(
+      PeriodDetails(
         "2020-01-01_2020-01-01",
         "2020-01-01",
         "2020-01-01"
@@ -52,7 +50,7 @@ class ListPeriodSummariesConnectorSpec extends ConnectorSpec {
     )
 
     protected def request(nino: Nino, businessId: BusinessId, taxYear: TaxYear): ListPeriodSummariesRequestData =
-      Def1_ListPeriodSummariesRequestData(nino, businessId, taxYear)
+      ListPeriodSummariesRequestData(nino, businessId, taxYear)
 
   }
 

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v5.listPeriodSummaries.def1
+package v5.listPeriodSummaries
 
 import api.models.domain.TaxYear
 import api.models.errors.*
@@ -28,7 +28,7 @@ import play.api.libs.ws.{WSRequest, WSResponse}
 import play.api.test.Helpers.AUTHORIZATION
 import stubs.BaseDownstreamStub
 
-class Def1_ListPeriodSummariesControllerHipISpec extends IntegrationBaseSpec {
+class ListPeriodSummariesControllerHipISpec extends IntegrationBaseSpec {
 
   "calling the V5 list period summaries endpoint" should {
 

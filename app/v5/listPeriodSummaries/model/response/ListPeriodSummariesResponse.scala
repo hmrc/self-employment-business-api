@@ -16,28 +16,14 @@
 
 package v5.listPeriodSummaries.model.response
 
-import api.utils.JsonWritesUtil
-import api.utils.JsonWritesUtil.writesFrom
-import play.api.libs.json.*
-import v5.listPeriodSummaries.def1.model.response.{Def1_ListPeriodSummariesResponse, Def1_PeriodDetails}
+import play.api.libs.json.{Json, OWrites, Reads, Writes}
 
-trait ListPeriodSummariesResponse[+E]
+case class ListPeriodSummariesResponse[E](periods: Seq[E])
 
-object ListPeriodSummariesResponse extends JsonWritesUtil {
+object ListPeriodSummariesResponse {
 
-  given writes[E: Writes]: OWrites[ListPeriodSummariesResponse[E]] = writesFrom { case a: Def1_ListPeriodSummariesResponse[E @unchecked] =>
-    Json.toJson(a).as[JsObject]
-  }
+  implicit def reads[E: Reads]: Reads[ListPeriodSummariesResponse[E]] = Json.reads[ListPeriodSummariesResponse[E]]
 
-}
-
-trait PeriodDetails
-
-object PeriodDetails {
-
-  given writes: OWrites[PeriodDetails] = writesFrom { case a: Def1_PeriodDetails =>
-    Json.toJson(a).as[JsObject]
-
-  }
+  implicit def writes[E: Writes]: OWrites[ListPeriodSummariesResponse[E]] = Json.writes[ListPeriodSummariesResponse[E]]
 
 }

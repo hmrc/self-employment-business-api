@@ -14,23 +14,23 @@
  * limitations under the License.
  */
 
-package v5.listPeriodSummaries.def1.model.response
+package v5.listPeriodSummaries.model.response
 
 import api.config.MockAppConfig
 import api.utils.UnitSpec
 import play.api.libs.json.Json
 
-class Def1_ListPeriodSummariesResponseSpec extends UnitSpec with MockAppConfig {
+class ListPeriodSummariesResponseSpec extends UnitSpec with MockAppConfig {
 
-  private val model = Def1_ListPeriodSummariesResponse(
+  private val model = ListPeriodSummariesResponse(
     Seq(
-      Def1_PeriodDetails(
+      PeriodDetails(
         periodId = "2019-01-01_2020-01-01",
         periodStartDate = "2019-01-01",
         periodEndDate = "2020-01-01"
         //        periodCreationDate = Some("2020-01-02") // To be reinstated, see MTDSA-15595
       ),
-      Def1_PeriodDetails(
+      PeriodDetails(
         periodId = "2019-01-01_2020-01-01",
         periodStartDate = "2019-01-01",
         periodEndDate = "2020-01-01"
@@ -62,7 +62,7 @@ class Def1_ListPeriodSummariesResponseSpec extends UnitSpec with MockAppConfig {
             |}
     """.stripMargin
         )
-        .as[Def1_ListPeriodSummariesResponse[Def1_PeriodDetails]] shouldBe model
+        .as[ListPeriodSummariesResponse[PeriodDetails]] shouldBe model
     }
   }
 

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v5.listPeriodSummaries.def1
+package v5.listPeriodSummaries
 
 import api.controllers.validators.Validator
 import api.controllers.validators.resolvers.{ResolveBusinessId, ResolveDetailedTaxYear, ResolveNino}
@@ -23,10 +23,9 @@ import api.models.errors.MtdError
 import cats.data.Validated
 import cats.implicits.*
 import config.SeBusinessConfig
-import v5.listPeriodSummaries.def1.model.request.Def1_ListPeriodSummariesRequestData
 import v5.listPeriodSummaries.model.request.ListPeriodSummariesRequestData
 
-class Def1_ListPeriodSummariesValidator(
+class ListPeriodSummariesValidator(
     nino: String,
     businessId: String,
     taxYear: String
@@ -42,6 +41,6 @@ class Def1_ListPeriodSummariesValidator(
       ResolveNino(nino),
       ResolveBusinessId(businessId),
       resolveTaxYearMax(taxYear)
-    ).mapN(Def1_ListPeriodSummariesRequestData.apply)
+    ).mapN(ListPeriodSummariesRequestData.apply)
 
 }

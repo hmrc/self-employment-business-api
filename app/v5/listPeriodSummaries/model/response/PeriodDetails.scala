@@ -14,28 +14,27 @@
  * limitations under the License.
  */
 
-package v5.listPeriodSummaries.def1.model.response
+package v5.listPeriodSummaries.model.response
 
 import play.api.libs.functional.syntax.*
 import play.api.libs.json.{JsPath, Json, OWrites, Reads}
-import v5.listPeriodSummaries.model.response.PeriodDetails
 
-case class Def1_PeriodDetails(
+case class PeriodDetails(
     periodId: String,
     periodStartDate: String,
     periodEndDate: String
 //    periodCreationDate: Option[String] // To be reinstated, see MTDSA-15595
-) extends PeriodDetails
+)
 
-object Def1_PeriodDetails {
+object PeriodDetails {
 
-  implicit val writes: OWrites[Def1_PeriodDetails] = Json.writes[Def1_PeriodDetails]
+  implicit val writes: OWrites[PeriodDetails] = Json.writes[PeriodDetails]
 
-  implicit val reads: Reads[Def1_PeriodDetails] = (
+  implicit val reads: Reads[PeriodDetails] = (
     (JsPath \ "from").read[String] and
       (JsPath \ "to").read[String]
   )((from, to) =>
-    Def1_PeriodDetails(
+    PeriodDetails(
       periodId = s"${from}_$to",
       periodStartDate = from,
       periodEndDate = to

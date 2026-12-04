@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v5.listPeriodSummaries.def1
+package v5.listPeriodSummaries
 
 import api.models.errors.*
 import api.services.{AuditStub, AuthStub, MtdIdLookupStub}
@@ -27,7 +27,7 @@ import play.api.libs.ws.{WSRequest, WSResponse}
 import play.api.test.Helpers.AUTHORIZATION
 import stubs.BaseDownstreamStub
 
-class Def1_ListPeriodSummariesControllerIfsISpec extends IntegrationBaseSpec {
+class ListPeriodSummariesControllerIfsISpec extends IntegrationBaseSpec {
 
   "calling the 'List Self-Employment Period Summaries' endpoint" should {
     "return a 200 status code" when {

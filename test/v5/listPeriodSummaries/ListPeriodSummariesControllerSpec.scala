@@ -24,8 +24,6 @@ import api.models.outcomes.ResponseWrapper
 import play.api.Configuration
 import play.api.libs.json.Json
 import play.api.mvc.Result
-import v5.listPeriodSummaries.def1.model.request.Def1_ListPeriodSummariesRequestData
-import v5.listPeriodSummaries.def1.model.response.{Def1_ListPeriodSummariesResponse, Def1_PeriodDetails}
 import v5.listPeriodSummaries.model.request.ListPeriodSummariesRequestData
 import v5.listPeriodSummaries.model.response.{ListPeriodSummariesResponse, PeriodDetails}
 
@@ -46,14 +44,14 @@ class ListPeriodSummariesControllerSpec
   private val periodId: String = s"${from}_$to"
   private val taxYear: String  = "2024-25"
 
-  private val periodDetails: PeriodDetails = Def1_PeriodDetails(
+  private val periodDetails: PeriodDetails = PeriodDetails(
     periodId,
     from,
     to
     //    Some(creationDate) // To be reinstated, see MTDSA-15595
   )
 
-  private val response: ListPeriodSummariesResponse[PeriodDetails] = Def1_ListPeriodSummariesResponse(Seq(periodDetails))
+  private val response: ListPeriodSummariesResponse[PeriodDetails] = ListPeriodSummariesResponse(Seq(periodDetails))
 
   private val responseBody = Json.parse(s"""
                                            |{
@@ -130,7 +128,7 @@ class ListPeriodSummariesControllerSpec
   private trait Test extends ControllerTest {
 
     val requestData: ListPeriodSummariesRequestData =
-      Def1_ListPeriodSummariesRequestData(Nino(validNino), BusinessId(businessId), TaxYear.fromMtd(taxYear))
+      ListPeriodSummariesRequestData(Nino(validNino), BusinessId(businessId), TaxYear.fromMtd(taxYear))
 
     val controller: ListPeriodSummariesController = new ListPeriodSummariesController(
       authService = mockEnrolmentsAuthService,
@@ -153,7 +151,7 @@ class ListPeriodSummariesControllerSpec
   private trait TysTest extends ControllerTest {
 
     val tysRequestData: ListPeriodSummariesRequestData =
-      Def1_ListPeriodSummariesRequestData(Nino(validNino), BusinessId(businessId), TaxYear.fromMtd(taxYear))
+      ListPeriodSummariesRequestData(Nino(validNino), BusinessId(businessId), TaxYear.fromMtd(taxYear))
 
     val controller: ListPeriodSummariesController = new ListPeriodSummariesController(
       authService = mockEnrolmentsAuthService,

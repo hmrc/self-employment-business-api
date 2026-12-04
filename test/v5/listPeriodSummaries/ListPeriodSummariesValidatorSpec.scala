@@ -14,15 +14,14 @@
  * limitations under the License.
  */
 
-package v5.listPeriodSummaries.def1
+package v5.listPeriodSummaries
 
 import api.models.domain.{BusinessId, Nino, TaxYear}
 import api.models.errors.*
 import api.utils.UnitSpec
-import v5.listPeriodSummaries.def1.model.request.Def1_ListPeriodSummariesRequestData
 import v5.listPeriodSummaries.model.request.ListPeriodSummariesRequestData
 
-class Def1_ListPeriodSummariesValidatorSpec extends UnitSpec {
+class ListPeriodSummariesValidatorSpec extends UnitSpec {
 
   private implicit val correlationId: String = "1234"
 
@@ -35,7 +34,7 @@ class Def1_ListPeriodSummariesValidatorSpec extends UnitSpec {
   private val parsedTaxYear    = TaxYear.fromMtd(validTaxYear)
 
   private def validator(nino: String, businessId: String, taxYear: String) =
-    new Def1_ListPeriodSummariesValidator(nino, businessId, taxYear)
+    new ListPeriodSummariesValidator(nino, businessId, taxYear)
 
   "validator" should {
     "return the parsed domain object" when {
@@ -43,7 +42,7 @@ class Def1_ListPeriodSummariesValidatorSpec extends UnitSpec {
         val result: Either[ErrorWrapper, ListPeriodSummariesRequestData] =
           validator(validNino, validBusinessId, validTaxYear).validateAndWrapResult()
         result shouldBe Right(
-          Def1_ListPeriodSummariesRequestData(parsedNino, parsedBusinessId, parsedTaxYear)
+          ListPeriodSummariesRequestData(parsedNino, parsedBusinessId, parsedTaxYear)
         )
       }
     }
