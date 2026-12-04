@@ -14,10 +14,9 @@
  * limitations under the License.
  */
 
-package v5.createAmendCumulativePeriodSummary.def1.model.request
+package v5.createAmendCumulativePeriodSummary.model.request
 
 import play.api.libs.json.{JsValue, Json}
-import v5.createAmendCumulativePeriodSummary.model.request.Def1_CreateAmendCumulativePeriodSummaryRequestBody
 
 trait CumulativePeriodSummaryFixture {
 
@@ -431,7 +430,7 @@ trait CumulativePeriodSummaryFixture {
     otherExpensesDisallowable = Some(1000.99)
   )
 
-  val fullMTDRequest: Def1_CreateAmendCumulativePeriodSummaryRequestBody = Def1_CreateAmendCumulativePeriodSummaryRequestBody(
+  val fullMTDRequest: CreateAmendCumulativePeriodSummaryRequestBody = CreateAmendCumulativePeriodSummaryRequestBody(
     periodDates = Some(periodDatesMtd),
     periodIncome = Some(periodIncomeMtd),
     periodExpenses = Some(periodExpenses),

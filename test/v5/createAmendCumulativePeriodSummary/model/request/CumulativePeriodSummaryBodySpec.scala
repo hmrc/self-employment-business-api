@@ -14,17 +14,16 @@
  * limitations under the License.
  */
 
-package v5.createAmendCumulativePeriodSummary.def1.model.request
+package v5.createAmendCumulativePeriodSummary.model.request
 
 import api.utils.UnitSpec
 import play.api.libs.json.Json
-import v5.createAmendCumulativePeriodSummary.model.request.Def1_CreateAmendCumulativePeriodSummaryRequestBody
-import v5.createAmendCumulativePeriodSummary.model.request.Def1_CreateAmendCumulativePeriodSummaryRequestBody.*
+import v5.createAmendCumulativePeriodSummary.model.request.CreateAmendCumulativePeriodSummaryRequestBody.*
 
 class CumulativePeriodSummaryBodySpec extends UnitSpec with CumulativePeriodSummaryFixture {
 
-  val someOptionalFieldsMtdBody: Def1_CreateAmendCumulativePeriodSummaryRequestBody =
-    Def1_CreateAmendCumulativePeriodSummaryRequestBody(
+  val someOptionalFieldsMtdBody: CreateAmendCumulativePeriodSummaryRequestBody =
+    CreateAmendCumulativePeriodSummaryRequestBody(
       Some(PeriodDates("2025-08-24", "2026-08-24")),
       Some(PeriodIncome(Some(1000.99), Some(2000.99), Some(3000.99))),
       Some(
@@ -49,8 +48,8 @@ class CumulativePeriodSummaryBodySpec extends UnitSpec with CumulativePeriodSumm
       None
     )
 
-  val noOptionalFieldsMtdBody: Def1_CreateAmendCumulativePeriodSummaryRequestBody =
-    Def1_CreateAmendCumulativePeriodSummaryRequestBody(Some(PeriodDates("2025-08-24", "2026-08-24")), None, None, None)
+  val noOptionalFieldsMtdBody: CreateAmendCumulativePeriodSummaryRequestBody =
+    CreateAmendCumulativePeriodSummaryRequestBody(Some(PeriodDates("2025-08-24", "2026-08-24")), None, None, None)
 
   "reads" should {
     "read from a JSON" when {
@@ -95,15 +94,15 @@ class CumulativePeriodSummaryBodySpec extends UnitSpec with CumulativePeriodSumm
           |""".stripMargin)
 
       "a valid request with all optional fields is made" in {
-        requestMtdBodyJson.as[Def1_CreateAmendCumulativePeriodSummaryRequestBody] shouldBe fullMTDRequest
+        requestMtdBodyJson.as[CreateAmendCumulativePeriodSummaryRequestBody] shouldBe fullMTDRequest
       }
 
       "a valid request with some optional fields is made" in {
-        someOptionalRequestJson.as[Def1_CreateAmendCumulativePeriodSummaryRequestBody] shouldBe someOptionalFieldsMtdBody
+        someOptionalRequestJson.as[CreateAmendCumulativePeriodSummaryRequestBody] shouldBe someOptionalFieldsMtdBody
       }
 
       "a valid request with no optional fields is made" in {
-        noOptionalRequestJson.as[Def1_CreateAmendCumulativePeriodSummaryRequestBody] shouldBe noOptionalFieldsMtdBody
+        noOptionalRequestJson.as[CreateAmendCumulativePeriodSummaryRequestBody] shouldBe noOptionalFieldsMtdBody
       }
     }
   }

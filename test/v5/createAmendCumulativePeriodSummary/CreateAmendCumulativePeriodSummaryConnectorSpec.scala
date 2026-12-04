@@ -20,11 +20,10 @@ import api.connectors.{ConnectorSpec, DownstreamOutcome}
 import api.models.domain.{BusinessId, Nino, TaxYear}
 import api.models.outcomes.ResponseWrapper
 import uk.gov.hmrc.http.StringContextOps
-import v5.createAmendCumulativePeriodSummary.def1.model.request.PeriodDates
+import v5.createAmendCumulativePeriodSummary.model.request.PeriodDates
 import v5.createAmendCumulativePeriodSummary.model.request.{
   CreateAmendCumulativePeriodSummaryRequestData,
-  Def1_CreateAmendCumulativePeriodSummaryRequestBody,
-  Def1_CreateAmendCumulativePeriodSummaryRequestData
+  CreateAmendCumulativePeriodSummaryRequestBody
 }
 
 import scala.concurrent.Future
@@ -40,12 +39,12 @@ class CreateAmendCumulativePeriodSummaryConnectorSpec extends ConnectorSpec {
       periodEndDate = "2026-08-24"
     ))
 
-  private val body = Def1_CreateAmendCumulativePeriodSummaryRequestBody(periodDates, None, None, None)
+  private val body = CreateAmendCumulativePeriodSummaryRequestBody(periodDates, None, None, None)
 
   trait Test {
     self: ConnectorTest =>
 
-    val request: CreateAmendCumulativePeriodSummaryRequestData = Def1_CreateAmendCumulativePeriodSummaryRequestData(
+    val request: CreateAmendCumulativePeriodSummaryRequestData = CreateAmendCumulativePeriodSummaryRequestData(
       nino = Nino(nino),
       businessId = BusinessId(businessId),
       taxYear = taxYear,

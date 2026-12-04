@@ -14,11 +14,10 @@
  * limitations under the License.
  */
 
-package v5.createAmendCumulativePeriodSummary.def1.model.request
+package v5.createAmendCumulativePeriodSummary.model.request
 
 import play.api.libs.functional.syntax.*
 import play.api.libs.json.{JsPath, Json, OWrites, Reads}
-import v5.createAmendCumulativePeriodSummary.model.request.Create_PeriodDisallowableExpenses
 
 case class PeriodDisallowableExpenses(
     costOfGoodsDisallowable: Option[BigDecimal],
@@ -36,7 +35,7 @@ case class PeriodDisallowableExpenses(
     professionalFeesDisallowable: Option[BigDecimal],
     depreciationDisallowable: Option[BigDecimal],
     otherExpensesDisallowable: Option[BigDecimal]
-) extends Create_PeriodDisallowableExpenses
+)
 
 object PeriodDisallowableExpenses {
   implicit val reads: Reads[PeriodDisallowableExpenses] = Json.reads[PeriodDisallowableExpenses]

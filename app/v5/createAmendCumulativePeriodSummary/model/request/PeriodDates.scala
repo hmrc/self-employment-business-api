@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 HM Revenue & Customs
+ * Copyright 2024 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,16 +14,14 @@
  * limitations under the License.
  */
 
-package v5.createAmendCumulativePeriodSummary.def1.model.request
+package v5.createAmendCumulativePeriodSummary.model.request
 
 import play.api.libs.json.{Json, OWrites, Reads}
-import v5.createAmendCumulativePeriodSummary.model.request.Create_PeriodIncome
 
-case class PeriodIncome(turnover: Option[BigDecimal], other: Option[BigDecimal], taxTakenOffTradingIncome: Option[BigDecimal])
-    extends Create_PeriodIncome
+object PeriodDates {
+  implicit val reads: Reads[PeriodDates] = Json.reads[PeriodDates]
 
-object PeriodIncome {
-  implicit val reads: Reads[PeriodIncome] = Json.reads[PeriodIncome]
-
-  implicit val writes: OWrites[PeriodIncome] = Json.writes[PeriodIncome]
+  implicit val writes: OWrites[PeriodDates] = Json.writes[PeriodDates]
 }
+
+case class PeriodDates(periodStartDate: String, periodEndDate: String)

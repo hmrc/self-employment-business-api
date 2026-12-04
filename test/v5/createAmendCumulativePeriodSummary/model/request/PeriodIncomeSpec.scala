@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v5.createAmendCumulativePeriodSummary.def1.model.request
+package v5.createAmendCumulativePeriodSummary.model.request
 
 import api.utils.UnitSpec
 import play.api.libs.json.{JsValue, Json}

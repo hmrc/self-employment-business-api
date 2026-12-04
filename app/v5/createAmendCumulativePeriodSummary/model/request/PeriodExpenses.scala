@@ -14,11 +14,10 @@
  * limitations under the License.
  */
 
-package v5.createAmendCumulativePeriodSummary.def1.model.request
+package v5.createAmendCumulativePeriodSummary.model.request
 
 import play.api.libs.functional.syntax.*
 import play.api.libs.json.{JsPath, Json, OWrites, Reads}
-import v5.createAmendCumulativePeriodSummary.model.request.Create_PeriodExpenses
 
 case class PeriodExpenses(
     consolidatedExpenses: Option[BigDecimal],
@@ -37,7 +36,7 @@ case class PeriodExpenses(
     professionalFees: Option[BigDecimal],
     depreciation: Option[BigDecimal],
     otherExpenses: Option[BigDecimal]
-) extends Create_PeriodExpenses
+)
 
 object PeriodExpenses {
   implicit val reads: Reads[PeriodExpenses] = Json.reads[PeriodExpenses]

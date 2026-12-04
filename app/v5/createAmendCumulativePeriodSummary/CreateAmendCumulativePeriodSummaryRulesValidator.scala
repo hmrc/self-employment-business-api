@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v5.createAmendCumulativePeriodSummary.def1
+package v5.createAmendCumulativePeriodSummary
 
 import api.controllers.validators.RulesValidator
 import api.controllers.validators.resolvers.{ResolveDateRange, ResolveParsedNumber}
@@ -23,18 +23,17 @@ import api.models.errors.{MtdError, RuleBothExpensesSuppliedError}
 import cats.data.Validated
 import cats.data.Validated.Invalid
 import cats.implicits.toFoldableOps
-import v5.createAmendCumulativePeriodSummary.def1.model.request.{PeriodDisallowableExpenses, PeriodExpenses}
-import v5.createAmendCumulativePeriodSummary.model.request.{Create_PeriodIncome, Def1_CreateAmendCumulativePeriodSummaryRequestData}
+import v5.createAmendCumulativePeriodSummary.model.request.{PeriodDisallowableExpenses, PeriodExpenses}
+import v5.createAmendCumulativePeriodSummary.model.request.{PeriodIncome, CreateAmendCumulativePeriodSummaryRequestData}
 
-case class Def1_CreateAmendCumulativePeriodSummaryRulesValidator(taxYear: TaxYear)
-    extends RulesValidator[Def1_CreateAmendCumulativePeriodSummaryRequestData] {
+case class CreateAmendCumulativePeriodSummaryRulesValidator(taxYear: TaxYear) extends RulesValidator[CreateAmendCumulativePeriodSummaryRequestData] {
 
   private val resolveZeroPositiveParsedNumber  = ResolveParsedNumber()
   private val resolveMaybeNegativeParsedNumber = ResolveParsedNumber(min = -99999999999.99)
   private val resolveDateRange                 = ResolveDateRange()
 
   def validateBusinessRules(
-      parsed: Def1_CreateAmendCumulativePeriodSummaryRequestData): Validated[Seq[MtdError], Def1_CreateAmendCumulativePeriodSummaryRequestData] = {
+      parsed: CreateAmendCumulativePeriodSummaryRequestData): Validated[Seq[MtdError], CreateAmendCumulativePeriodSummaryRequestData] = {
     import parsed.body.*
 
     combine(
@@ -62,7 +61,7 @@ case class Def1_CreateAmendCumulativePeriodSummaryRulesValidator(taxYear: TaxYea
         valid
     }
 
-  private def validatePeriodIncomeNumericFields()(periodIncome: Create_PeriodIncome): Validated[Seq[MtdError], Unit] =
+  private def validatePeriodIncomeNumericFields()(periodIncome: PeriodIncome): Validated[Seq[MtdError], Unit] =
     List(
       (periodIncome.other, "/periodIncome/other"),
       (periodIncome.turnover, "/periodIncome/turnover"),

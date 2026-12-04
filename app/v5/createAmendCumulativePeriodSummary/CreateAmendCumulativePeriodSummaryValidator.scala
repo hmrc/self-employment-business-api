@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v5.createAmendCumulativePeriodSummary.def1
+package v5.createAmendCumulativePeriodSummary
 
 import api.controllers.validators.Validator
 import api.controllers.validators.resolvers.*
@@ -26,16 +26,16 @@ import cats.implicits.catsSyntaxTuple4Semigroupal
 import play.api.libs.json.JsValue
 import v5.createAmendCumulativePeriodSummary.model.request.*
 
-class Def1_CreateAmendCumulativePeriodSummaryValidator(
+class CreateAmendCumulativePeriodSummaryValidator(
     nino: String,
     businessId: String,
     taxYear: TaxYear,
     body: JsValue
 ) extends Validator[CreateAmendCumulativePeriodSummaryRequestData] {
 
-  private val resolveJson = new ResolveNonEmptyJsonObject[Def1_CreateAmendCumulativePeriodSummaryRequestBody]()
+  private val resolveJson = new ResolveNonEmptyJsonObject[CreateAmendCumulativePeriodSummaryRequestBody]()
 
-  private def validateMinimumFields(body: Def1_CreateAmendCumulativePeriodSummaryRequestBody): Validated[Seq[MtdError], Unit] = {
+  private def validateMinimumFields(body: CreateAmendCumulativePeriodSummaryRequestBody): Validated[Seq[MtdError], Unit] = {
     val hasDates: Boolean    = body.periodDates.isDefined
     val hasIncome: Boolean   = body.periodIncome.isDefined
     val hasExpenses: Boolean = body.periodExpenses.isDefined || body.periodDisallowableExpenses.isDefined
@@ -53,7 +53,7 @@ class Def1_CreateAmendCumulativePeriodSummaryValidator(
           )))
   }
 
-  private val rulesValidator = Def1_CreateAmendCumulativePeriodSummaryRulesValidator(taxYear)
+  private val rulesValidator = CreateAmendCumulativePeriodSummaryRulesValidator(taxYear)
 
   def validate: Validated[Seq[MtdError], CreateAmendCumulativePeriodSummaryRequestData] =
     (
@@ -61,7 +61,7 @@ class Def1_CreateAmendCumulativePeriodSummaryValidator(
       ResolveBusinessId(businessId),
       Valid(taxYear),
       resolveJson(body)
-    ).mapN(Def1_CreateAmendCumulativePeriodSummaryRequestData.apply).andThen { parsedRequestData =>
+    ).mapN(CreateAmendCumulativePeriodSummaryRequestData.apply).andThen { parsedRequestData =>
       validateMinimumFields(parsedRequestData.body).andThen(_ => rulesValidator.validateBusinessRules(parsedRequestData))
     }
 

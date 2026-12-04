@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 HM Revenue & Customs
+ * Copyright 2023 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,17 +14,14 @@
  * limitations under the License.
  */
 
-package v5.createAmendCumulativePeriodSummary
+package v5.createAmendCumulativePeriodSummary.model.request
 
-import api.controllers.validators.resolvers.ResolveDetailedTaxYear
-import api.models.domain.TaxYear
-import api.models.errors.MtdError
-import cats.data.Validated
+import play.api.libs.json.{Json, OWrites, Reads}
 
-object CreateAmendCumulativePeriodSummarySchema {
+case class PeriodIncome(turnover: Option[BigDecimal], other: Option[BigDecimal], taxTakenOffTradingIncome: Option[BigDecimal])
 
-  private val resolveTaxYearMinimum = ResolveDetailedTaxYear(TaxYear.fromMtd("2025-26"))
+object PeriodIncome {
+  implicit val reads: Reads[PeriodIncome] = Json.reads[PeriodIncome]
 
-  def schemaFor(taxYear: String): Validated[Seq[MtdError], TaxYear] = resolveTaxYearMinimum(taxYear)
-
+  implicit val writes: OWrites[PeriodIncome] = Json.writes[PeriodIncome]
 }

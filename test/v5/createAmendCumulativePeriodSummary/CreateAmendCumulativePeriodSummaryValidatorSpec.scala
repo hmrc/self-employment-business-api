@@ -14,21 +14,20 @@
  * limitations under the License.
  */
 
-package v5.createAmendCumulativePeriodSummary.def1
+package v5.createAmendCumulativePeriodSummary
 
 import api.models.domain.{BusinessId, Nino, TaxYear}
 import api.models.errors.*
 import api.models.utils.JsonErrorValidators
 import api.utils.UnitSpec
 import play.api.libs.json.*
-import v5.createAmendCumulativePeriodSummary.def1.model.request.{PeriodDates, PeriodDisallowableExpenses, PeriodExpenses, PeriodIncome}
+import v5.createAmendCumulativePeriodSummary.model.request.{PeriodDates, PeriodDisallowableExpenses, PeriodExpenses, PeriodIncome}
 import v5.createAmendCumulativePeriodSummary.model.request.{
   CreateAmendCumulativePeriodSummaryRequestData,
-  Def1_CreateAmendCumulativePeriodSummaryRequestBody,
-  Def1_CreateAmendCumulativePeriodSummaryRequestData
+  CreateAmendCumulativePeriodSummaryRequestBody
 }
 
-class Def1_CreateAmendCumulativePeriodSummaryValidatorSpec extends UnitSpec with JsonErrorValidators {
+class CreateAmendCumulativePeriodSummaryValidatorSpec extends UnitSpec with JsonErrorValidators {
 
   private implicit val correlationId: String = "1234"
 
@@ -219,10 +218,10 @@ class Def1_CreateAmendCumulativePeriodSummaryValidatorSpec extends UnitSpec with
                          periodIncome: Option[PeriodIncome] = Some(parsedPeriodIncome),
                          periodExpenses: Option[PeriodExpenses] = Some(parsedPeriodExpenses),
                          periodDisallowableExpenses: Option[PeriodDisallowableExpenses] = Some(parsedPeriodDisallowableExpenses)) =
-    Def1_CreateAmendCumulativePeriodSummaryRequestBody(periodDates, periodIncome, periodExpenses, periodDisallowableExpenses)
+    CreateAmendCumulativePeriodSummaryRequestBody(periodDates, periodIncome, periodExpenses, periodDisallowableExpenses)
 
-  private def validator(nino: String, businessId: String, taxYear: TaxYear, body: JsValue): Def1_CreateAmendCumulativePeriodSummaryValidator =
-    new Def1_CreateAmendCumulativePeriodSummaryValidator(nino, businessId, taxYear, body)
+  private def validator(nino: String, businessId: String, taxYear: TaxYear, body: JsValue): CreateAmendCumulativePeriodSummaryValidator =
+    new CreateAmendCumulativePeriodSummaryValidator(nino, businessId, taxYear, body)
 
   "validator" should {
     "return the parsed domain object" when {
@@ -233,7 +232,7 @@ class Def1_CreateAmendCumulativePeriodSummaryValidatorSpec extends UnitSpec with
             .validateAndWrapResult()
 
         result shouldBe Right(
-          Def1_CreateAmendCumulativePeriodSummaryRequestData(parsedNino, parsedBusinessId, taxYear, parsedBody())
+          CreateAmendCumulativePeriodSummaryRequestData(parsedNino, parsedBusinessId, taxYear, parsedBody())
         )
       }
 
@@ -243,7 +242,7 @@ class Def1_CreateAmendCumulativePeriodSummaryValidatorSpec extends UnitSpec with
           validator(validNino, validBusinessId, taxYear, validBodyConsolidated).validateAndWrapResult()
 
         result shouldBe Right(
-          Def1_CreateAmendCumulativePeriodSummaryRequestData(
+          CreateAmendCumulativePeriodSummaryRequestData(
             parsedNino,
             parsedBusinessId,
             taxYear,
@@ -260,7 +259,7 @@ class Def1_CreateAmendCumulativePeriodSummaryValidatorSpec extends UnitSpec with
           validator(validNino, validBusinessId, taxYear, body).validateAndWrapResult()
 
         result shouldBe Right(
-          Def1_CreateAmendCumulativePeriodSummaryRequestData(
+          CreateAmendCumulativePeriodSummaryRequestData(
             parsedNino,
             parsedBusinessId,
             taxYear,
@@ -277,7 +276,7 @@ class Def1_CreateAmendCumulativePeriodSummaryValidatorSpec extends UnitSpec with
           validator(validNino, validBusinessId, taxYear, body).validateAndWrapResult()
 
         result shouldBe Right(
-          Def1_CreateAmendCumulativePeriodSummaryRequestData(parsedNino, parsedBusinessId, taxYear, parsedBody(periodDisallowableExpenses = None))
+          CreateAmendCumulativePeriodSummaryRequestData(parsedNino, parsedBusinessId, taxYear, parsedBody(periodDisallowableExpenses = None))
         )
       }
 
@@ -290,7 +289,7 @@ class Def1_CreateAmendCumulativePeriodSummaryValidatorSpec extends UnitSpec with
           validator(validNino, validBusinessId, taxYear, body).validateAndWrapResult()
 
         result shouldBe Right(
-          Def1_CreateAmendCumulativePeriodSummaryRequestData(parsedNino, parsedBusinessId, taxYear, parsedBody(periodExpenses = None))
+          CreateAmendCumulativePeriodSummaryRequestData(parsedNino, parsedBusinessId, taxYear, parsedBody(periodExpenses = None))
         )
       }
 
@@ -303,7 +302,7 @@ class Def1_CreateAmendCumulativePeriodSummaryValidatorSpec extends UnitSpec with
           validator(validNino, validBusinessId, taxYear, body).validateAndWrapResult()
 
         result shouldBe Right(
-          Def1_CreateAmendCumulativePeriodSummaryRequestData(parsedNino, parsedBusinessId, taxYear, parsedBody(periodDates = None))
+          CreateAmendCumulativePeriodSummaryRequestData(parsedNino, parsedBusinessId, taxYear, parsedBody(periodDates = None))
         )
       }
     }

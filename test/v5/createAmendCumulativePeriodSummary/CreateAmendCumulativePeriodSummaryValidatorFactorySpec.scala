@@ -19,7 +19,6 @@ package v5.createAmendCumulativePeriodSummary
 import api.controllers.validators.{AlwaysErrorsValidator, Validator}
 import api.utils.UnitSpec
 import play.api.libs.json.*
-import v5.createAmendCumulativePeriodSummary.def1.Def1_CreateAmendCumulativePeriodSummaryValidator
 import v5.createAmendCumulativePeriodSummary.model.request.CreateAmendCumulativePeriodSummaryRequestData
 
 class CreateAmendCumulativePeriodSummaryValidatorFactorySpec extends UnitSpec {
@@ -48,7 +47,7 @@ class CreateAmendCumulativePeriodSummaryValidatorFactorySpec extends UnitSpec {
         val requestBody = validBody("2025-08-24", "2026-08-24")
         val result: Validator[CreateAmendCumulativePeriodSummaryRequestData] =
           validatorFactory.validator(validNino, validBusinessId, "2025-26", requestBody)
-        result shouldBe a[Def1_CreateAmendCumulativePeriodSummaryValidator]
+        result shouldBe a[CreateAmendCumulativePeriodSummaryValidator]
       }
     }
   }

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v5.createAmendCumulativePeriodSummary.def1
+package v5.createAmendCumulativePeriodSummary
 
 import api.models.domain.TaxYear
 import api.models.errors.*
@@ -27,7 +27,7 @@ import play.api.libs.ws.{WSRequest, WSResponse}
 import play.api.test.Helpers.*
 import stubs.BaseDownstreamStub
 
-class Def1_CreateAmendCumulativePeriodSummaryControllerISpec extends IntegrationBaseSpec {
+class CreateAmendCumulativePeriodSummaryControllerISpec extends IntegrationBaseSpec {
 
   "calling the 'Create or Amend a Self-Employment Cumulative Period Summary' endpoint" should {
 

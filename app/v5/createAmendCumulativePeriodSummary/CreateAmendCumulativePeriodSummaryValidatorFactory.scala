@@ -17,10 +17,10 @@
 package v5.createAmendCumulativePeriodSummary
 
 import api.controllers.validators.Validator
+import api.controllers.validators.resolvers.ResolveDetailedTaxYear
 import api.models.domain.TaxYear
 import cats.data.Validated.{Invalid, Valid}
 import play.api.libs.json.JsValue
-import v5.createAmendCumulativePeriodSummary.def1.Def1_CreateAmendCumulativePeriodSummaryValidator
 import v5.createAmendCumulativePeriodSummary.model.request.CreateAmendCumulativePeriodSummaryRequestData
 
 import javax.inject.Singleton
@@ -28,15 +28,12 @@ import javax.inject.Singleton
 @Singleton
 class CreateAmendCumulativePeriodSummaryValidatorFactory {
 
-  def validator(nino: String, businessId: String, taxYear: String, body: JsValue): Validator[CreateAmendCumulativePeriodSummaryRequestData] = {
+  private val resolveTaxYear = ResolveDetailedTaxYear(TaxYear.fromMtd("2025-26"))
 
-    CreateAmendCumulativePeriodSummarySchema.schemaFor(taxYear) match {
-      case Valid(ty: TaxYear) =>
-        new Def1_CreateAmendCumulativePeriodSummaryValidator(nino, businessId, ty, body)
-      case Invalid(errors) =>
-        Validator.returningErrors(errors)
+  def validator(nino: String, businessId: String, taxYear: String, body: JsValue): Validator[CreateAmendCumulativePeriodSummaryRequestData] =
+    resolveTaxYear(taxYear) match {
+      case Valid(ty)       => new CreateAmendCumulativePeriodSummaryValidator(nino, businessId, ty, body)
+      case Invalid(errors) => Validator.returningErrors(errors)
     }
-
-  }
 
 }
