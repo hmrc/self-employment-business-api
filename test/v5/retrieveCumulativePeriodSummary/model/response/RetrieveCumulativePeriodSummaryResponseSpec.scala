@@ -26,13 +26,13 @@ class RetrieveCumulativePeriodSummaryResponseSpec extends UnitSpec with MockAppC
   "round trip" should {
     "return mtd json" when {
       "passed valid full downstream json" in {
-        Json.toJson(def1_DownstreamFullJson.as[RetrieveCumulativePeriodSummaryResponse]).shouldBe(def1_MtdFullJson)
+        Json.toJson(downstreamFullJson.as[RetrieveCumulativePeriodSummaryResponse]).shouldBe(mtdFullJson)
       }
       "passed valid consolidated downstream json" in {
-        Json.toJson(def1_DownstreamConsolidatedJson.as[RetrieveCumulativePeriodSummaryResponse]).shouldBe(def1_MtdConsolidatedJson)
+        Json.toJson(downstreamConsolidatedJson.as[RetrieveCumulativePeriodSummaryResponse]).shouldBe(mtdConsolidatedJson)
       }
       "passed valid minimal downstream json" in {
-        Json.toJson(def1_DownstreamMinimalJson.as[RetrieveCumulativePeriodSummaryResponse]).shouldBe(def1_MtdMinimalJson)
+        Json.toJson(downstreamMinimalJson.as[RetrieveCumulativePeriodSummaryResponse]).shouldBe(mtdMinimalJson)
       }
     }
   }

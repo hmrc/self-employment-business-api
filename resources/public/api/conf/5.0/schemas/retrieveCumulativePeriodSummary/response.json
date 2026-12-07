@@ -5,16 +5,16 @@
   "type": "object",
   "properties": {
     "periodDates": {
-      "$ref": "../../cumulativePeriodSummary/def1/period_dates.json"
+      "$ref": "../cumulativePeriodSummary/period_dates.json"
     },
     "periodIncome": {
-      "$ref": "../../cumulativePeriodSummary/def1/period_income.json"
+      "$ref": "../cumulativePeriodSummary/period_income.json"
     },
     "periodExpenses": {
-      "$ref": "../../cumulativePeriodSummary/def1/period_expenses.json"
+      "$ref": "../cumulativePeriodSummary/period_expenses.json"
     },
     "periodDisallowableExpenses": {
-      "$ref": "../../cumulativePeriodSummary/def1/period_disallowable_expenses.json"
+      "$ref": "../cumulativePeriodSummary/period_disallowable_expenses.json"
     }
   },
   "required": [

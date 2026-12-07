@@ -33,7 +33,7 @@ class RetrieveCumulativePeriodSummaryConnectorSpec extends ConnectorSpec {
   private val fromDate   = "2025-07-08"
   private val toDate     = "2025-09-10"
 
-  private val def1Response: RetrieveCumulativePeriodSummaryResponse = RetrieveCumulativePeriodSummaryResponse(
+  private val cumulativeResponse: RetrieveCumulativePeriodSummaryResponse = RetrieveCumulativePeriodSummaryResponse(
     Retrieve_PeriodDates(fromDate, toDate),
     None,
     None,
@@ -42,9 +42,10 @@ class RetrieveCumulativePeriodSummaryConnectorSpec extends ConnectorSpec {
 
   "retrieveCumulativePeriodSummary()" when {
 
-    "given a def1 request" should {
+    "given a valid request" should {
       "call the HIP URL and return a 200 status" in new HipTest with Test {
-        val outcome: Right[Nothing, ResponseWrapper[RetrieveCumulativePeriodSummaryResponse]] = Right(ResponseWrapper(correlationId, def1Response))
+        val outcome: Right[Nothing, ResponseWrapper[RetrieveCumulativePeriodSummaryResponse]] =
+          Right(ResponseWrapper(correlationId, cumulativeResponse))
 
         val expectedDownstreamUrl =
           url"$baseUrl/itsa/income-tax/v1/${taxYear.asTysDownstream}/self-employments/periodic-summary-detail/$nino/$businessId"

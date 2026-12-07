@@ -23,7 +23,7 @@ trait RetrieveCumulativePeriodSummaryFixture {
   val nino       = "AA111111A"
   val businessId = "id"
 
-  val def1_DownstreamFullJson: JsValue = Json.parse(
+  val downstreamFullJson: JsValue = Json.parse(
     """
       |{
       |  "selfEmploymentPeriodDates": {
@@ -101,7 +101,7 @@ trait RetrieveCumulativePeriodSummaryFixture {
       |""".stripMargin
   )
 
-  val def1_MtdFullJson: JsValue = Json.parse(
+  val mtdFullJson: JsValue = Json.parse(
     """
       |{
       |  "periodDates":{
@@ -151,7 +151,7 @@ trait RetrieveCumulativePeriodSummaryFixture {
       |""".stripMargin
   )
 
-  val def1_DownstreamConsolidatedJson: JsValue = Json.parse(
+  val downstreamConsolidatedJson: JsValue = Json.parse(
     """
       |{
       |  "selfEmploymentPeriodDates": {
@@ -170,7 +170,7 @@ trait RetrieveCumulativePeriodSummaryFixture {
       |""".stripMargin
   )
 
-  val def1_MtdConsolidatedJson: JsValue = Json.parse(
+  val mtdConsolidatedJson: JsValue = Json.parse(
     """
       |{
       |   "periodDates":{
@@ -189,7 +189,7 @@ trait RetrieveCumulativePeriodSummaryFixture {
       |""".stripMargin
   )
 
-  val def1_DownstreamMinimalJson: JsValue = Json.parse(
+  val downstreamMinimalJson: JsValue = Json.parse(
     """
       |{
       |  "selfEmploymentPeriodDates": {
@@ -200,7 +200,7 @@ trait RetrieveCumulativePeriodSummaryFixture {
       |""".stripMargin
   )
 
-  val def1_MtdMinimalJson: JsValue = Json.parse(
+  val mtdMinimalJson: JsValue = Json.parse(
     """
       |{
       |   "periodDates":{

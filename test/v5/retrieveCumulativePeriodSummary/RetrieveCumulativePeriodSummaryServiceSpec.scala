@@ -40,7 +40,7 @@ class RetrieveCumulativePeriodSummaryServiceSpec extends ServiceSpec {
     taxYear = taxYear
   )
 
-  private val def1Response =
+  private val cumulativeResponse =
     RetrieveCumulativePeriodSummaryResponse(Retrieve_PeriodDates("2025-07-08", "2025-09-10"), None, None, None)
 
   trait Test extends MockRetrieveCumulativePeriodSummaryConnector with MockAppConfig {
@@ -49,15 +49,15 @@ class RetrieveCumulativePeriodSummaryServiceSpec extends ServiceSpec {
   }
 
   "retrievePeriodSummary()" when {
-    "given a def1 request" should {
+    "given a valid request" should {
 
-      "return a def1 response" in new Test {
+      "return a valid response" in new Test {
         MockRetrieveCumulativePeriodSummaryConnector
           .retrieveCumulativePeriodSummary(requestData)
-          .returns(Future.successful(Right(ResponseWrapper(correlationId, def1Response))))
+          .returns(Future.successful(Right(ResponseWrapper(correlationId, cumulativeResponse))))
 
         val result: ServiceOutcome[RetrieveCumulativePeriodSummaryResponse] = await(service.retrieveCumulativePeriodSummary(requestData))
-        result.shouldBe(Right(ResponseWrapper(correlationId, def1Response)))
+        result.shouldBe(Right(ResponseWrapper(correlationId, cumulativeResponse)))
       }
     }
   }
