@@ -17,7 +17,9 @@
 package v5.retrievePeriodSummary
 
 import api.controllers.validators.{AlwaysErrorsValidator, Validator}
+import api.models.errors.{RuleTaxYearNotSupportedError, RuleTaxYearRangeInvalidError, TaxYearFormatError}
 import api.utils.UnitSpec
+import cats.data.Validated.Invalid
 import v5.retrievePeriodSummary.def1.Def1_RetrievePeriodSummaryValidator
 import v5.retrievePeriodSummary.def2.Def2_RetrievePeriodSummaryValidator
 import v5.retrievePeriodSummary.model.request.RetrievePeriodSummaryRequestData
@@ -29,9 +31,6 @@ class RetrievePeriodSummaryValidatorFactorySpec extends UnitSpec {
   private val validPeriodId   = "2017-01-25_2017-02-28"
 
   private val validatorFactory = new RetrievePeriodSummaryValidatorFactory
-
-  private def validatorFor(taxYear: String) =
-    new RetrievePeriodSummaryValidatorFactory().validator(validNino, validBusinessId, validPeriodId, taxYear)
 
   "validator()" when {
 
@@ -64,7 +63,12 @@ class RetrievePeriodSummaryValidatorFactorySpec extends UnitSpec {
 
     "given a request where no valid schema could be determined" should {
       "return a validator returning the errors" in {
-        validatorFor("BAD_TAX_YEAR").shouldBe(an[AlwaysErrorsValidator])
+        Seq("BAD_TAX_YEAR" -> TaxYearFormatError, "2023-25" -> RuleTaxYearRangeInvalidError, "2025-26" -> RuleTaxYearNotSupportedError)
+          .foreach { case (year, error) =>
+            val result = validatorFactory.validator("bad", "bad", "bad", year)
+            result shouldBe an[AlwaysErrorsValidator]
+            result.validate shouldBe Invalid(Seq(error))
+          }
       }
     }
   }

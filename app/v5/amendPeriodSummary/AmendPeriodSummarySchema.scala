@@ -18,9 +18,9 @@ package v5.amendPeriodSummary
 
 import api.controllers.validators.resolvers.ResolveTaxYear
 import api.models.domain.TaxYear
-import api.models.errors.MtdError
+import api.models.errors.{MtdError, RuleTaxYearNotSupportedError}
 import cats.data.Validated
-import cats.data.Validated.Valid
+import cats.data.Validated.{Invalid, Valid}
 
 import scala.math.Ordered.orderingToOrdered
 
@@ -31,16 +31,11 @@ object AmendPeriodSummarySchema {
   case object Def1 extends AmendPeriodSummarySchema
   case object Def2 extends AmendPeriodSummarySchema
 
-  def schemaFor(taxYearString: String): Validated[Seq[MtdError], AmendPeriodSummarySchema] = {
-    ResolveTaxYear(taxYearString) andThen schemaFor
-  }
-
-  def schemaFor(taxYear: TaxYear): Validated[Seq[MtdError], AmendPeriodSummarySchema] = {
-    if (taxYear <= TaxYear.fromMtd("2022-23")) {
-      Valid(Def1)
-    } else {
-      Valid(Def2)
+  def schemaFor(taxYearString: String): Validated[Seq[MtdError], (AmendPeriodSummarySchema, TaxYear)] =
+    ResolveTaxYear(taxYearString) andThen { taxYear =>
+      if (taxYear <= TaxYear.fromMtd("2022-23")) Valid((Def1, taxYear))
+      else if (taxYear <= TaxYear.fromMtd("2024-25")) Valid((Def2, taxYear))
+      else Invalid(Seq(RuleTaxYearNotSupportedError))
     }
-  }
 
 }

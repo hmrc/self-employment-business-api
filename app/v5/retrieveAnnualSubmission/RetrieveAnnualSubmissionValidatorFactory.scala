@@ -33,10 +33,10 @@ class RetrieveAnnualSubmissionValidatorFactory @Inject() {
 
   def validator(nino: String, businessId: String, taxYear: String): Validator[RetrieveAnnualSubmissionRequestData] =
     RetrieveAnnualSubmissionSchema.schemaFor(taxYear) match {
-      case Valid(Def1)                    => new Def1_RetrieveAnnualSubmissionValidator(nino, businessId, taxYear)
-      case Valid(Def2)                    => new Def2_RetrieveAnnualSubmissionValidator(nino, businessId, taxYear)
-      case Valid(Def3)                    => new Def3_RetrieveAnnualSubmissionValidator(nino, businessId, taxYear)
-      case Valid(Def4)                    => new Def4_RetrieveAnnualSubmissionValidator(nino, businessId, taxYear)
+      case Valid((Def1, resolved))        => new Def1_RetrieveAnnualSubmissionValidator(nino, businessId, resolved)
+      case Valid((Def2, resolved))        => new Def2_RetrieveAnnualSubmissionValidator(nino, businessId, resolved)
+      case Valid((Def3, resolved))        => new Def3_RetrieveAnnualSubmissionValidator(nino, businessId, resolved)
+      case Valid((Def4, resolved))        => new Def4_RetrieveAnnualSubmissionValidator(nino, businessId, resolved)
       case Invalid(errors: Seq[MtdError]) => Validator.returningErrors(errors)
     }
 

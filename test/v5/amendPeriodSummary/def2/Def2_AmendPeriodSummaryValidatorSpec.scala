@@ -135,7 +135,7 @@ class Def2_AmendPeriodSummaryValidatorSpec extends UnitSpec with JsonErrorValida
     Def2_AmendPeriodSummaryRequestBody(Some(parsedPeriodIncome), Some(parsedPeriodExpenses), Some(parsedPeriodDisallowableExpenses))
 
   private def validator(nino: String, businessId: String, periodId: String, taxYear: String, body: JsValue) =
-    new Def2_AmendPeriodSummaryValidator(nino, businessId, periodId, taxYear, body)
+    new Def2_AmendPeriodSummaryValidator(nino, businessId, periodId, TaxYear.fromMtd(taxYear), body)
 
   "validate()" should {
     "return the parsed domain object" when {
@@ -146,6 +146,13 @@ class Def2_AmendPeriodSummaryValidatorSpec extends UnitSpec with JsonErrorValida
 
         val expected = Def2_AmendPeriodSummaryRequestData(parsedNino, parsedBusinessId, parsedPeriodId, parsedTaxYear, parsedBody)
         result shouldBe Right(expected)
+      }
+
+      "use an already resolved tax year without revalidating it" in {
+        Seq("2021-22", "2025-26").foreach { year =>
+          val result = validator(validNino, validBusinessId, validPeriodId, year, validBody()).validateAndWrapResult()
+          result shouldBe Right(Def2_AmendPeriodSummaryRequestData(parsedNino, parsedBusinessId, parsedPeriodId, TaxYear.fromMtd(year), parsedBody))
+        }
       }
 
       "given a valid request with consolidated expenses" in {
@@ -239,34 +246,6 @@ class Def2_AmendPeriodSummaryValidatorSpec extends UnitSpec with JsonErrorValida
           validator(validNino, validBusinessId, "0010-01-01_2017-02-31", validTaxYear, validBody()).validateAndWrapResult()
 
         result shouldBe Left(ErrorWrapper(correlationId, PeriodIdFormatError))
-      }
-
-      "given an invalid tax year" in {
-        val result: Either[ErrorWrapper, AmendPeriodSummaryRequestData] =
-          validator(validNino, validBusinessId, validPeriodId, "invalid tax year", validBody()).validateAndWrapResult()
-
-        result shouldBe Left(ErrorWrapper(correlationId, TaxYearFormatError))
-      }
-
-      "given an invalid tax year range" in {
-        val result: Either[ErrorWrapper, AmendPeriodSummaryRequestData] =
-          validator(validNino, validBusinessId, validPeriodId, "2023-25", validBody()).validateAndWrapResult()
-
-        result shouldBe Left(ErrorWrapper(correlationId, RuleTaxYearRangeInvalidError))
-      }
-
-      "a tax year 2025 or over is passed" in {
-        val result: Either[ErrorWrapper, AmendPeriodSummaryRequestData] =
-          validator(validNino, validBusinessId, validPeriodId, "2025-26", validBody()).validateAndWrapResult()
-
-        result shouldBe Left(ErrorWrapper(correlationId, RuleTaxYearNotSupportedError))
-      }
-
-      "given a non-TYS tax year" in {
-        val result: Either[ErrorWrapper, AmendPeriodSummaryRequestData] =
-          validator(validNino, validBusinessId, validPeriodId, "2021-22", validBody()).validateAndWrapResult()
-
-        result shouldBe Left(ErrorWrapper(correlationId, InvalidTaxYearParameterError))
       }
 
       def test(error: MtdError)(body: JsValue, path: String): Unit = {
@@ -383,13 +362,13 @@ class Def2_AmendPeriodSummaryValidatorSpec extends UnitSpec with JsonErrorValida
     "return multiple errors" when {
       "invalid parameters are supplied" in {
         val result: Either[ErrorWrapper, AmendPeriodSummaryRequestData] =
-          validator("invalid", "invalid", "invalid", "invalid", validBody()).validateAndWrapResult()
+          validator("invalid", "invalid", "invalid", validTaxYear, validBody()).validateAndWrapResult()
 
         result shouldBe Left(
           ErrorWrapper(
             correlationId,
             BadRequestError,
-            Some(List(BusinessIdFormatError, NinoFormatError, PeriodIdFormatError, TaxYearFormatError))
+            Some(List(BusinessIdFormatError, NinoFormatError, PeriodIdFormatError))
           )
         )
       }

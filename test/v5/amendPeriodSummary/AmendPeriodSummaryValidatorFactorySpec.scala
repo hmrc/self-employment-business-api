@@ -18,7 +18,9 @@ package v5.amendPeriodSummary
 
 import api.config.MockAppConfig
 import api.controllers.validators.{AlwaysErrorsValidator, Validator}
+import api.models.errors.{RuleTaxYearNotSupportedError, RuleTaxYearRangeInvalidError, TaxYearFormatError}
 import api.utils.UnitSpec
+import cats.data.Validated.Invalid
 import play.api.libs.json.Json
 import v5.amendPeriodSummary.def1.Def1_AmendPeriodSummaryValidator
 import v5.amendPeriodSummary.def2.Def2_AmendPeriodSummaryValidator
@@ -45,9 +47,6 @@ class AmendPeriodSummaryValidatorFactorySpec extends UnitSpec with MockAppConfig
 
   private val validatorFactory = new AmendPeriodSummaryValidatorFactory
 
-  private def validatorFor(taxYear: String) =
-    new AmendPeriodSummaryValidatorFactory().validator(validNino, validBusinessId, validPeriodId, taxYear, validBody("2019-08-24", "2020-08-24"))
-
   "validator()" when {
 
     "given a pre-TYS tax year param" should {
@@ -69,7 +68,12 @@ class AmendPeriodSummaryValidatorFactorySpec extends UnitSpec with MockAppConfig
 
       "given a request where no valid schema could be determined" should {
         "return a validator returning the errors" in {
-          validatorFor("BAD_TAX_YEAR") shouldBe an[AlwaysErrorsValidator]
+          Seq("BAD_TAX_YEAR" -> TaxYearFormatError, "2023-25" -> RuleTaxYearRangeInvalidError, "2025-26" -> RuleTaxYearNotSupportedError)
+            .foreach { case (year, error) =>
+              val result = validatorFactory.validator("bad", "bad", "bad", year, Json.obj())
+              result shouldBe an[AlwaysErrorsValidator]
+              result.validate shouldBe Invalid(Seq(error))
+            }
         }
       }
 

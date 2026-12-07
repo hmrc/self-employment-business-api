@@ -89,6 +89,8 @@ class Def2_AmendPeriodSummaryControllerISpec extends IntegrationBaseSpec with Js
           ("BADNINO", "XAIS12345678910", "2019-01-01_2020-01-01", "2023-24", requestBodyJson, BAD_REQUEST, NinoFormatError),
           ("AA123456A", "BAD_BUSINESS_ID", "2019-01-01_2020-01-01", "2023-24", requestBodyJson, BAD_REQUEST, BusinessIdFormatError),
           ("AA123456A", "XAIS12345678910", "2019-01-01_2020-01-01", "NOT_TAX_YEAR", requestBodyJson, BAD_REQUEST, TaxYearFormatError),
+          ("AA123456A", "XAIS12345678910", "2019-01-01_2020-01-01", "2023-25", requestBodyJson, BAD_REQUEST, RuleTaxYearRangeInvalidError),
+          ("AA123456A", "XAIS12345678910", "2019-01-01_2020-01-01", "2025-26", requestBodyJson, BAD_REQUEST, RuleTaxYearNotSupportedError),
           ("AA123456A", "XAIS12345678910", "BAD_PERIOD_ID", "2023-24", requestBodyJson, BAD_REQUEST, PeriodIdFormatError),
           (
             "AA123456A",

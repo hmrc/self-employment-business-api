@@ -35,7 +35,7 @@ class Def4_RetrieveAnnualSubmissionValidatorSpec extends UnitSpec {
   private val parsedTaxYear    = TaxYear.fromMtd(validTaxYear)
 
   private def validator(nino: String, businessId: String, taxYear: String) =
-    new Def4_RetrieveAnnualSubmissionValidator(nino, businessId, taxYear)
+    new Def4_RetrieveAnnualSubmissionValidator(nino, businessId, TaxYear.fromMtd(taxYear))
 
   "validator" should {
     "return the parsed domain object" when {
@@ -64,28 +64,12 @@ class Def4_RetrieveAnnualSubmissionValidatorSpec extends UnitSpec {
       }
     }
 
-    "return TaxYearFormatError error" when {
-      "an invalid tax year is supplied" in {
-        val result: Either[ErrorWrapper, RetrieveAnnualSubmissionRequestData] = validator(validNino, validBusinessId, "20178").validateAndWrapResult()
-
-        result.shouldBe(Left(ErrorWrapper(correlationId, TaxYearFormatError)))
-      }
-    }
-
-    "return RuleTaxYearRangeInvalidError" when {
-      "an invalid tax year is supplied" in {
-        val result: Either[ErrorWrapper, RetrieveAnnualSubmissionRequestData] =
-          validator(validNino, validBusinessId, "2017-19").validateAndWrapResult()
-
-        result.shouldBe(Left(ErrorWrapper(correlationId, RuleTaxYearRangeInvalidError)))
-      }
-    }
-
     "return multiple errors" when {
       "request supplied has multiple errors" in {
-        val result: Either[ErrorWrapper, RetrieveAnnualSubmissionRequestData] = validator("A12344A", "Baked Beans", "20178").validateAndWrapResult()
+        val result: Either[ErrorWrapper, RetrieveAnnualSubmissionRequestData] =
+          validator("A12344A", "Baked Beans", validTaxYear).validateAndWrapResult()
 
-        result.shouldBe(Left(ErrorWrapper(correlationId, BadRequestError, Some(List(BusinessIdFormatError, NinoFormatError, TaxYearFormatError)))))
+        result.shouldBe(Left(ErrorWrapper(correlationId, BadRequestError, Some(List(BusinessIdFormatError, NinoFormatError)))))
       }
     }
   }

@@ -17,9 +17,9 @@
 package v5.amendPeriodSummary.def2
 
 import api.controllers.validators.Validator
-import api.controllers.validators.resolvers.{ResolveBusinessId, ResolveDetailedTaxYear, ResolveNino, ResolveNonEmptyJsonObject}
+import api.controllers.validators.resolvers.{ResolveBusinessId, ResolveNino, ResolveNonEmptyJsonObject}
 import api.models.domain.TaxYear
-import api.models.errors.{InvalidTaxYearParameterError, MtdError, RuleTaxYearNotSupportedError}
+import api.models.errors.MtdError
 import cats.data.Validated
 import cats.implicits.catsSyntaxTuple5Semigroupal
 import play.api.libs.json.JsValue
@@ -27,15 +27,8 @@ import v5.amendPeriodSummary.def2.model.request.{Def2_AmendPeriodSummaryRequestB
 import v5.amendPeriodSummary.model.request.AmendPeriodSummaryRequestData
 import v5.validators.resolvers.ResolvePeriodId
 
-class Def2_AmendPeriodSummaryValidator(nino: String, businessId: String, periodId: String, taxYear: String, body: JsValue)
+class Def2_AmendPeriodSummaryValidator(nino: String, businessId: String, periodId: String, taxYear: TaxYear, body: JsValue)
     extends Validator[AmendPeriodSummaryRequestData] {
-
-  private val resolveTaxYear = ResolveDetailedTaxYear(
-    minimumTaxYear = TaxYear.ending(2024),
-    maximumTaxYear = Some(TaxYear.ending(2025)),
-    minError = InvalidTaxYearParameterError,
-    maxError = RuleTaxYearNotSupportedError
-  )
 
   private val resolveJson = new ResolveNonEmptyJsonObject[Def2_AmendPeriodSummaryRequestBody]()
 
@@ -46,7 +39,7 @@ class Def2_AmendPeriodSummaryValidator(nino: String, businessId: String, periodI
       ResolveNino(nino),
       ResolveBusinessId(businessId),
       ResolvePeriodId(periodId),
-      resolveTaxYear(taxYear),
+      Validated.valid[Seq[MtdError], TaxYear](taxYear),
       resolveJson(body)
     ).mapN(Def2_AmendPeriodSummaryRequestData.apply) andThen rulesValidator.validateBusinessRules
 

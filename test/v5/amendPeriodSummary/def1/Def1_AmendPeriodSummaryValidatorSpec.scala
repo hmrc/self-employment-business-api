@@ -139,7 +139,7 @@ class Def1_AmendPeriodSummaryValidatorSpec extends UnitSpec with JsonErrorValida
                         periodId: String,
                         taxYear: String,
                         body: JsValue): Validator[AmendPeriodSummaryRequestData] =
-    new Def1_AmendPeriodSummaryValidator(nino, businessId, periodId, taxYear, body)
+    new Def1_AmendPeriodSummaryValidator(nino, businessId, periodId, TaxYear.fromMtd(taxYear), body)
 
   "validate()" should {
     "return the parsed domain object" when {
@@ -233,21 +233,6 @@ class Def1_AmendPeriodSummaryValidatorSpec extends UnitSpec with JsonErrorValida
           validator(validNino, validBusinessId, "0010-01-01_2017-02-31", validTaxYear, validBody()).validateAndWrapResult()
 
         result shouldBe Left(ErrorWrapper(correlationId, PeriodIdFormatError))
-      }
-
-      "given an invalid taxYear" in {
-        val result: Either[ErrorWrapper, AmendPeriodSummaryRequestData] =
-          validator(validNino, validBusinessId, validPeriodId, "invalid tax year", validBody()).validateAndWrapResult()
-
-        result shouldBe Left(ErrorWrapper(correlationId, TaxYearFormatError))
-      }
-
-      "an invalid tax year range is supplied" in {
-        val result: Either[ErrorWrapper, AmendPeriodSummaryRequestData] =
-          validator(validNino, validBusinessId, validPeriodId, "2023-25", validBody()).validateAndWrapResult()
-        result shouldBe Left(
-          ErrorWrapper(correlationId, RuleTaxYearRangeInvalidError)
-        )
       }
 
       def test(error: MtdError)(body: JsValue, path: String): Unit = {
@@ -366,13 +351,13 @@ class Def1_AmendPeriodSummaryValidatorSpec extends UnitSpec with JsonErrorValida
     "return multiple errors" when {
       "invalid parameters are supplied" in {
         val result: Either[ErrorWrapper, AmendPeriodSummaryRequestData] =
-          validator("invalid", "invalid", "invalid", "invalid", validBody()).validateAndWrapResult()
+          validator("invalid", "invalid", "invalid", validTaxYear, validBody()).validateAndWrapResult()
 
         result shouldBe Left(
           ErrorWrapper(
             correlationId,
             BadRequestError,
-            Some(List(BusinessIdFormatError, NinoFormatError, PeriodIdFormatError, TaxYearFormatError))
+            Some(List(BusinessIdFormatError, NinoFormatError, PeriodIdFormatError))
           )
         )
       }

@@ -289,30 +289,6 @@ class Def4_CreateAmendAnnualSubmissionValidatorSpec extends UnitSpec with JsonEr
           ErrorWrapper(correlationId, BusinessIdFormatError)
         )
       }
-      "an invalid taxYear is supplied" in {
-        val result: Either[ErrorWrapper, CreateAmendAnnualSubmissionRequestData] =
-          validator(validNino, validBusinessId, "2103/01", validRequestBody()).validateAndWrapResult()
-
-        result shouldBe Left(
-          ErrorWrapper(correlationId, TaxYearFormatError)
-        )
-      }
-      "an invalid taxYear range is supplied" in {
-        val result: Either[ErrorWrapper, CreateAmendAnnualSubmissionRequestData] =
-          validator(validNino, validBusinessId, "2022-24", validRequestBody()).validateAndWrapResult()
-
-        result shouldBe Left(
-          ErrorWrapper(correlationId, RuleTaxYearRangeInvalidError)
-        )
-      }
-      "a below minimum taxYear is supplied" in {
-        val result: Either[ErrorWrapper, CreateAmendAnnualSubmissionRequestData] =
-          validator(validNino, validBusinessId, "2010-11", validRequestBody()).validateAndWrapResult()
-
-        result shouldBe Left(
-          ErrorWrapper(correlationId, RuleTaxYearNotSupportedError)
-        )
-      }
     }
     "return RuleIncorrectOrEmptyBodyError" when {
       "an empty body is submitted" in {

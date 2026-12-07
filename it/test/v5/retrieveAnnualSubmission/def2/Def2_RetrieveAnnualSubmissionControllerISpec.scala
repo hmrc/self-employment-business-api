@@ -80,7 +80,23 @@ class Def2_RetrieveAnnualSubmissionControllerISpec extends IntegrationBaseSpec w
                                 requestBusinessId: String,
                                 requestTaxYear: String,
                                 expectedStatus: Int,
-                                expectedBody: MtdError): Unit = {}
+                                expectedBody: MtdError): Unit = {
+          s"validation fails with ${expectedBody.code} error" in new Test {
+            override def nino: String       = requestNino
+            override def businessId: String = requestBusinessId
+            override def taxYear: String    = requestTaxYear
+
+            override def setupStubs(): StubMapping = {
+              AuditStub.audit()
+              AuthStub.authorised()
+              MtdIdLookupStub.ninoFound(nino)
+            }
+
+            val response: WSResponse = await(request().get())
+            response.status shouldBe expectedStatus
+            response.json shouldBe Json.toJson(expectedBody)
+          }
+        }
 
         val input = Seq(
           ("AA123", "XAIS12345678910", "2024-25", BAD_REQUEST, NinoFormatError),
