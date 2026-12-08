@@ -41,10 +41,10 @@ object RetrievePeriodSummarySchema {
     val connectorReads: Reads[DownstreamResp] = Def2_RetrievePeriodSummaryResponse.reads
   }
 
-  def schemaFor(taxYearString: String): Validated[Seq[MtdError], (RetrievePeriodSummarySchema, TaxYear)] =
+  def schemaFor(taxYearString: String): Validated[Seq[MtdError], RetrievePeriodSummarySchema] =
     ResolveTaxYear(taxYearString) andThen { taxYear =>
-      if (taxYear <= TaxYear.fromMtd("2022-23")) Valid((Def1, taxYear))
-      else if (taxYear <= TaxYear.fromMtd("2024-25")) Valid((Def2, taxYear))
+      if (taxYear <= TaxYear.fromMtd("2022-23")) Valid(Def1)
+      else if (taxYear <= TaxYear.fromMtd("2024-25")) Valid(Def2)
       else Invalid(Seq(RuleTaxYearNotSupportedError))
     }
 

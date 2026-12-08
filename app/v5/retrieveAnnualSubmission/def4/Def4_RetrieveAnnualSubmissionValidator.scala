@@ -21,18 +21,19 @@ import api.controllers.validators.resolvers.{ResolveBusinessId, ResolveNino}
 import api.models.domain.TaxYear
 import api.models.errors.MtdError
 import cats.data.Validated
+import cats.data.Validated.Valid
 import cats.implicits.*
 import v5.retrieveAnnualSubmission.def4.model.request.Def4_RetrieveAnnualSubmissionRequestData
 import v5.retrieveAnnualSubmission.model.request.RetrieveAnnualSubmissionRequestData
 
-class Def4_RetrieveAnnualSubmissionValidator(nino: String, businessId: String, taxYear: TaxYear)
+class Def4_RetrieveAnnualSubmissionValidator(nino: String, businessId: String, taxYear: String)
     extends Validator[RetrieveAnnualSubmissionRequestData] {
 
   def validate: Validated[Seq[MtdError], RetrieveAnnualSubmissionRequestData] =
     (
       ResolveNino(nino),
       ResolveBusinessId(businessId),
-      Validated.valid[Seq[MtdError], TaxYear](taxYear)
+      Valid(TaxYear.fromMtd(taxYear))
     ).mapN(Def4_RetrieveAnnualSubmissionRequestData.apply)
 
 }

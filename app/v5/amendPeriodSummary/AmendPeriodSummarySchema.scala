@@ -31,10 +31,10 @@ object AmendPeriodSummarySchema {
   case object Def1 extends AmendPeriodSummarySchema
   case object Def2 extends AmendPeriodSummarySchema
 
-  def schemaFor(taxYearString: String): Validated[Seq[MtdError], (AmendPeriodSummarySchema, TaxYear)] =
+  def schemaFor(taxYearString: String): Validated[Seq[MtdError], AmendPeriodSummarySchema] =
     ResolveTaxYear(taxYearString) andThen { taxYear =>
-      if (taxYear <= TaxYear.fromMtd("2022-23")) Valid((Def1, taxYear))
-      else if (taxYear <= TaxYear.fromMtd("2024-25")) Valid((Def2, taxYear))
+      if (taxYear <= TaxYear.fromMtd("2022-23")) Valid(Def1)
+      else if (taxYear <= TaxYear.fromMtd("2024-25")) Valid(Def2)
       else Invalid(Seq(RuleTaxYearNotSupportedError))
     }
 

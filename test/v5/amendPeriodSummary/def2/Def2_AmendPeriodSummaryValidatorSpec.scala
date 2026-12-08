@@ -135,7 +135,7 @@ class Def2_AmendPeriodSummaryValidatorSpec extends UnitSpec with JsonErrorValida
     Def2_AmendPeriodSummaryRequestBody(Some(parsedPeriodIncome), Some(parsedPeriodExpenses), Some(parsedPeriodDisallowableExpenses))
 
   private def validator(nino: String, businessId: String, periodId: String, taxYear: String, body: JsValue) =
-    new Def2_AmendPeriodSummaryValidator(nino, businessId, periodId, TaxYear.fromMtd(taxYear), body)
+    new Def2_AmendPeriodSummaryValidator(nino, businessId, periodId, taxYear, body)
 
   "validate()" should {
     "return the parsed domain object" when {

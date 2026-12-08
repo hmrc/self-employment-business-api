@@ -22,13 +22,14 @@ import api.models.domain.TaxYear
 import api.models.domain.ex.MtdNicExemption
 import api.models.errors.{Class4ExemptionReasonFormatError, MtdError}
 import cats.data.Validated
+import cats.data.Validated.Valid
 import cats.implicits.catsSyntaxTuple4Semigroupal
 import play.api.libs.json.*
 import v5.createAmendAnnualSubmission.def1.Def1_CreateAmendAnnualSubmissionRulesValidator.validateBusinessRules
 import v5.createAmendAnnualSubmission.def1.model.request.Def1_CreateAmendAnnualSubmissionRequestBody
 import v5.createAmendAnnualSubmission.model.request.{CreateAmendAnnualSubmissionRequestData, Def1_CreateAmendAnnualSubmissionRequestData}
 
-class Def1_CreateAmendAnnualSubmissionValidator(nino: String, businessId: String, taxYear: TaxYear, body: JsValue)
+class Def1_CreateAmendAnnualSubmissionValidator(nino: String, businessId: String, taxYear: String, body: JsValue)
     extends Validator[CreateAmendAnnualSubmissionRequestData] {
 
   private val resolveJson = new ResolveNonEmptyJsonObject[Def1_CreateAmendAnnualSubmissionRequestBody]()
@@ -38,7 +39,7 @@ class Def1_CreateAmendAnnualSubmissionValidator(nino: String, businessId: String
       (
         ResolveNino(nino),
         ResolveBusinessId(businessId),
-        Validated.valid[Seq[MtdError], TaxYear](taxYear),
+        Valid(TaxYear.fromMtd(taxYear)),
         resolveJson(body)
       ).mapN(Def1_CreateAmendAnnualSubmissionRequestData.apply) andThen validateBusinessRules
     }

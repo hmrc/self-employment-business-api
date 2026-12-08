@@ -34,14 +34,12 @@ object CreateAmendAnnualSubmissionSchema {
 
   private val resolveTaxYear = ResolveDetailedTaxYear(minimumTaxYear = SeBusinessConfig.minimumTaxYear)
 
-  def schemaFor(taxYear: String): Validated[Seq[MtdError], (CreateAmendAnnualSubmissionSchema, TaxYear)] =
+  def schemaFor(taxYear: String): Validated[Seq[MtdError], CreateAmendAnnualSubmissionSchema] =
     resolveTaxYear(taxYear).map { resolved =>
-      val schema =
-        if (resolved >= TaxYear.fromMtd("2026-27")) Def4
-        else if (resolved == TaxYear.fromMtd("2025-26")) Def3
-        else if (resolved == TaxYear.fromMtd("2024-25")) Def2
-        else Def1
-      (schema, resolved)
+      if (resolved >= TaxYear.fromMtd("2026-27")) Def4
+      else if (resolved == TaxYear.fromMtd("2025-26")) Def3
+      else if (resolved == TaxYear.fromMtd("2024-25")) Def2
+      else Def1
     }
 
 }

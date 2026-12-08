@@ -21,13 +21,14 @@ import api.controllers.validators.resolvers.{ResolveBusinessId, ResolveNino, Res
 import api.models.domain.TaxYear
 import api.models.errors.MtdError
 import cats.data.Validated
+import cats.data.Validated.Valid
 import cats.implicits.catsSyntaxTuple5Semigroupal
 import play.api.libs.json.JsValue
 import v5.amendPeriodSummary.def2.model.request.{Def2_AmendPeriodSummaryRequestBody, Def2_AmendPeriodSummaryRequestData}
 import v5.amendPeriodSummary.model.request.AmendPeriodSummaryRequestData
 import v5.validators.resolvers.ResolvePeriodId
 
-class Def2_AmendPeriodSummaryValidator(nino: String, businessId: String, periodId: String, taxYear: TaxYear, body: JsValue)
+class Def2_AmendPeriodSummaryValidator(nino: String, businessId: String, periodId: String, taxYear: String, body: JsValue)
     extends Validator[AmendPeriodSummaryRequestData] {
 
   private val resolveJson = new ResolveNonEmptyJsonObject[Def2_AmendPeriodSummaryRequestBody]()
@@ -39,7 +40,7 @@ class Def2_AmendPeriodSummaryValidator(nino: String, businessId: String, periodI
       ResolveNino(nino),
       ResolveBusinessId(businessId),
       ResolvePeriodId(periodId),
-      Validated.valid[Seq[MtdError], TaxYear](taxYear),
+      Valid(TaxYear.fromMtd(taxYear)),
       resolveJson(body)
     ).mapN(Def2_AmendPeriodSummaryRequestData.apply) andThen rulesValidator.validateBusinessRules
 

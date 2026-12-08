@@ -16,7 +16,6 @@
 
 package v5.retrievePeriodSummary
 
-import api.models.domain.TaxYear
 import api.models.errors.{RuleTaxYearNotSupportedError, RuleTaxYearRangeInvalidError, TaxYearFormatError}
 import api.utils.UnitSpec
 import cats.data.Validated.{Invalid, Valid}
@@ -25,9 +24,9 @@ import v5.retrievePeriodSummary.RetrievePeriodSummarySchema.*
 class RetrievePeriodSummarySchemaSpec extends UnitSpec {
 
   "schemaFor" should {
-    "select a schema and return the resolved tax year" in {
+    "select a schema" in {
       Seq("2016-17" -> Def1, "2022-23" -> Def1, "2023-24" -> Def2, "2024-25" -> Def2).foreach { case (year, schema) =>
-        schemaFor(year) shouldBe Valid((schema, TaxYear.fromMtd(year)))
+        schemaFor(year) shouldBe Valid(schema)
       }
     }
 

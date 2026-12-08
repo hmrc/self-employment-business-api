@@ -21,12 +21,13 @@ import api.controllers.validators.resolvers.{ResolveBusinessId, ResolveNino}
 import api.models.domain.TaxYear
 import api.models.errors.MtdError
 import cats.data.Validated
+import cats.data.Validated.Valid
 import cats.implicits.catsSyntaxTuple4Semigroupal
 import v5.retrievePeriodSummary.def2.model.request.Def2_RetrievePeriodSummaryRequestData
 import v5.retrievePeriodSummary.model.request.RetrievePeriodSummaryRequestData
 import v5.validators.resolvers.ResolvePeriodId
 
-class Def2_RetrievePeriodSummaryValidator(nino: String, businessId: String, periodId: String, taxYear: TaxYear)
+class Def2_RetrievePeriodSummaryValidator(nino: String, businessId: String, periodId: String, taxYear: String)
     extends Validator[RetrievePeriodSummaryRequestData] {
 
   def validate: Validated[Seq[MtdError], RetrievePeriodSummaryRequestData] = {
@@ -34,7 +35,7 @@ class Def2_RetrievePeriodSummaryValidator(nino: String, businessId: String, peri
       ResolveNino(nino),
       ResolveBusinessId(businessId),
       ResolvePeriodId(periodId, 1900, 2100),
-      Validated.valid[Seq[MtdError], TaxYear](taxYear)
+      Valid(TaxYear.fromMtd(taxYear))
     ).mapN(Def2_RetrievePeriodSummaryRequestData.apply)
   }
 

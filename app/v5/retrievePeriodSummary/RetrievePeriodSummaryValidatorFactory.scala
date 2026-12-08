@@ -31,9 +31,9 @@ class RetrievePeriodSummaryValidatorFactory {
   def validator(nino: String, businessId: String, periodId: String, taxYear: String): Validator[RetrievePeriodSummaryRequestData] = {
 
     RetrievePeriodSummarySchema.schemaFor(taxYear) match {
-      case Valid((Def1, resolved)) => new Def1_RetrievePeriodSummaryValidator(nino, businessId, periodId, resolved)
-      case Valid((Def2, resolved)) => new Def2_RetrievePeriodSummaryValidator(nino, businessId, periodId, resolved)
-      case Invalid(errors)         => Validator.returningErrors(errors)
+      case Valid(Def1)     => new Def1_RetrievePeriodSummaryValidator(nino, businessId, periodId, taxYear)
+      case Valid(Def2)     => new Def2_RetrievePeriodSummaryValidator(nino, businessId, periodId, taxYear)
+      case Invalid(errors) => Validator.returningErrors(errors)
     }
 
   }

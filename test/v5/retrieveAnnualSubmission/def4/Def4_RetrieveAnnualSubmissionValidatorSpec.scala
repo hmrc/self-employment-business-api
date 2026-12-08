@@ -35,7 +35,7 @@ class Def4_RetrieveAnnualSubmissionValidatorSpec extends UnitSpec {
   private val parsedTaxYear    = TaxYear.fromMtd(validTaxYear)
 
   private def validator(nino: String, businessId: String, taxYear: String) =
-    new Def4_RetrieveAnnualSubmissionValidator(nino, businessId, TaxYear.fromMtd(taxYear))
+    new Def4_RetrieveAnnualSubmissionValidator(nino, businessId, taxYear)
 
   "validator" should {
     "return the parsed domain object" when {

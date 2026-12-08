@@ -59,8 +59,8 @@ object RetrieveAnnualSubmissionSchema {
   private val resolveTaxYear =
     ResolveDetailedTaxYear(minimumTaxYear = SeBusinessConfig.minimumTaxYear)
 
-  def schemaFor(taxYear: String): Validated[Seq[MtdError], (RetrieveAnnualSubmissionSchema, TaxYear)] =
-    resolveTaxYear(taxYear) andThen { resolved => schemaFor(resolved).map((_, resolved)) }
+  def schemaFor(taxYear: String): Validated[Seq[MtdError], RetrieveAnnualSubmissionSchema] =
+    resolveTaxYear(taxYear) andThen schemaFor
 
   private def schemaFor(taxYear: TaxYear): Validated[Seq[MtdError], RetrieveAnnualSubmissionSchema] =
     if (taxYear >= TaxYear.fromMtd("2026-27")) Valid(Def4)

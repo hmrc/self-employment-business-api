@@ -16,7 +16,6 @@
 
 package v5.createAmendAnnualSubmission
 
-import api.models.domain.TaxYear
 import api.models.errors.{RuleTaxYearNotSupportedError, RuleTaxYearRangeInvalidError, TaxYearFormatError}
 import api.utils.UnitSpec
 import cats.data.Validated.{Invalid, Valid}
@@ -25,7 +24,7 @@ import v5.createAmendAnnualSubmission.CreateAmendAnnualSubmissionSchema.*
 class CreateAmendAnnualSubmissionSchemaSpec extends UnitSpec {
 
   "schemaFor" should {
-    "select a schema and return the resolved tax year" in {
+    "select a schema" in {
       Seq(
         "2017-18" -> Def1,
         "2023-24" -> Def1,
@@ -34,7 +33,7 @@ class CreateAmendAnnualSubmissionSchemaSpec extends UnitSpec {
         "2026-27" -> Def4,
         "2027-28" -> Def4
       ).foreach { case (year, schema) =>
-        schemaFor(year) shouldBe Valid((schema, TaxYear.fromMtd(year)))
+        schemaFor(year) shouldBe Valid(schema)
       }
     }
 

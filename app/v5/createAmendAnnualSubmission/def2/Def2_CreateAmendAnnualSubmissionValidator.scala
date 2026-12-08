@@ -22,6 +22,7 @@ import api.models.domain.TaxYear
 import api.models.domain.ex.MtdNicExemption
 import api.models.errors.{Class4ExemptionReasonFormatError, MtdError}
 import cats.data.Validated
+import cats.data.Validated.Valid
 import cats.implicits.*
 import play.api.libs.json.*
 import v5.createAmendAnnualSubmission.def2.Def2_CreateAmendAnnualSubmissionRulesValidator.validateBusinessRules
@@ -31,7 +32,7 @@ import v5.createAmendAnnualSubmission.model.request.{CreateAmendAnnualSubmission
 class Def2_CreateAmendAnnualSubmissionValidator(
     nino: String,
     businessId: String,
-    taxYear: TaxYear,
+    taxYear: String,
     body: JsValue
 ) extends Validator[CreateAmendAnnualSubmissionRequestData] {
 
@@ -42,7 +43,7 @@ class Def2_CreateAmendAnnualSubmissionValidator(
       (
         ResolveNino(nino),
         ResolveBusinessId(businessId),
-        Validated.valid[Seq[MtdError], TaxYear](taxYear),
+        Valid(TaxYear.fromMtd(taxYear)),
         resolveJson(body)
       ).mapN(Def2_CreateAmendAnnualSubmissionRequestData.apply) andThen validateBusinessRules
     }

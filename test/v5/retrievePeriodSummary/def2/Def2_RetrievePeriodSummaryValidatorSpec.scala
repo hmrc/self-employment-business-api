@@ -37,7 +37,7 @@ class Def2_RetrievePeriodSummaryValidatorSpec extends UnitSpec {
   private val parsedTaxYear    = TaxYear.fromMtd(validTaxYear)
 
   private def validator(nino: String, businessId: String, periodId: String, taxYear: String) =
-    new Def2_RetrievePeriodSummaryValidator(nino, businessId, periodId, TaxYear.fromMtd(taxYear))
+    new Def2_RetrievePeriodSummaryValidator(nino, businessId, periodId, taxYear)
 
   "validator()" should {
     "return the parsed domain object" when {
