@@ -17,7 +17,6 @@
 package v5.retrieveCumulativePeriodSummary
 
 import api.controllers.validators.Validator
-import v5.retrieveCumulativePeriodSummary.def1.Def1_RetrieveCumulativePeriodSummaryValidator
 import v5.retrieveCumulativePeriodSummary.model.request.RetrieveCumulativePeriodSummaryRequestData
 
 import javax.inject.Singleton
@@ -26,7 +25,7 @@ import javax.inject.Singleton
 class RetrieveCumulativePeriodSummaryValidatorFactory {
 
   def validator(nino: String, businessId: String, taxYear: String): Validator[RetrieveCumulativePeriodSummaryRequestData] = {
-    new Def1_RetrieveCumulativePeriodSummaryValidator(nino, businessId, taxYear)
+    new RetrieveCumulativePeriodSummaryValidator(nino, businessId, taxYear)
 
   }
 

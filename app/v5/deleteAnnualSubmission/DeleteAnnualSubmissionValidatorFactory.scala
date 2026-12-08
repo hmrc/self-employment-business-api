@@ -17,8 +17,6 @@
 package v5.deleteAnnualSubmission
 
 import api.controllers.validators.Validator
-import v5.deleteAnnualSubmission.DeleteAnnualSubmissionSchema.Def1
-import v5.deleteAnnualSubmission.def1.Def1_DeleteAnnualSubmissionValidator
 import v5.deleteAnnualSubmission.model.request.DeleteAnnualSubmissionRequestData
 
 import javax.inject.Singleton
@@ -26,13 +24,7 @@ import javax.inject.Singleton
 @Singleton
 class DeleteAnnualSubmissionValidatorFactory {
 
-  def validator(nino: String, businessId: String, taxYear: String): Validator[DeleteAnnualSubmissionRequestData] = {
-
-    val schema = DeleteAnnualSubmissionSchema.schema
-
-    schema match {
-      case Def1 => new Def1_DeleteAnnualSubmissionValidator(nino, businessId, taxYear)
-    }
-  }
+  def validator(nino: String, businessId: String, taxYear: String): Validator[DeleteAnnualSubmissionRequestData] =
+    new DeleteAnnualSubmissionValidator(nino, businessId, taxYear)
 
 }

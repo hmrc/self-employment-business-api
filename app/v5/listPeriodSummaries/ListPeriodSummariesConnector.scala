@@ -37,12 +37,13 @@ class ListPeriodSummariesConnector @Inject() (val http: HttpClientV2, val appCon
       correlationId: String): Future[DownstreamOutcome[ListPeriodSummariesResponse[PeriodDetails]]] = {
 
     import request.*
-    import schema.*
 
-    lazy val nonTysDownstreamUri = IfsUri[DownstreamResp](s"income-tax/nino/$nino/self-employments/$businessId/periodic-summaries")
+    lazy val nonTysDownstreamUri =
+      IfsUri[ListPeriodSummariesResponse[PeriodDetails]](s"income-tax/nino/$nino/self-employments/$businessId/periodic-summaries")
 
     lazy val tysDownstreamUri =
-      HipUri[DownstreamResp](s"itsa/income-tax/v1/${taxYear.asTysDownstream}/$nino/self-employments/$businessId/periodic-summaries")
+      HipUri[ListPeriodSummariesResponse[PeriodDetails]](
+        s"itsa/income-tax/v1/${taxYear.asTysDownstream}/$nino/self-employments/$businessId/periodic-summaries")
 
     if (taxYear.useTaxYearSpecificApi) {
       get(tysDownstreamUri)

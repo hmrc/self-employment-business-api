@@ -22,7 +22,7 @@ import api.models.errors.*
 import api.models.errors.DownstreamErrors.single
 import api.models.outcomes.ResponseWrapper
 import api.services.ServiceSpec
-import v5.deleteAnnualSubmission.def1.model.request.Def1_DeleteAnnualSubmissionRequestData
+import v5.deleteAnnualSubmission.model.request.DeleteAnnualSubmissionRequestData
 
 import scala.concurrent.Future.successful
 
@@ -33,7 +33,7 @@ class DeleteAnnualSubmissionServiceSpec extends ServiceSpec {
   val businessId: String                      = "XAIS12345678910"
   override implicit val correlationId: String = "X-123"
 
-  private val requestData = Def1_DeleteAnnualSubmissionRequestData(
+  private val requestData = DeleteAnnualSubmissionRequestData(
     nino = Nino(nino),
     businessId = BusinessId(businessId),
     taxYear = TaxYear.fromMtd(taxYear)

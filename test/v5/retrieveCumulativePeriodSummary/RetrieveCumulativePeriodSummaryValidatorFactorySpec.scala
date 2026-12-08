@@ -18,7 +18,6 @@ package v5.retrieveCumulativePeriodSummary
 
 import api.controllers.validators.Validator
 import api.utils.UnitSpec
-import v5.retrieveCumulativePeriodSummary.def1.Def1_RetrieveCumulativePeriodSummaryValidator
 import v5.retrieveCumulativePeriodSummary.model.request.RetrieveCumulativePeriodSummaryRequestData
 
 class RetrieveCumulativePeriodSummaryValidatorFactorySpec extends UnitSpec {
@@ -36,7 +35,7 @@ class RetrieveCumulativePeriodSummaryValidatorFactorySpec extends UnitSpec {
         val result: Validator[RetrieveCumulativePeriodSummaryRequestData] =
           validatorFactory.validator(validNino, validBusinessId, validTaxYear)
 
-        result.shouldBe(a[Def1_RetrieveCumulativePeriodSummaryValidator])
+        result.shouldBe(a[RetrieveCumulativePeriodSummaryValidator])
       }
     }
   }

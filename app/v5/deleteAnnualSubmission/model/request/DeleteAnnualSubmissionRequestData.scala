@@ -18,10 +18,4 @@ package v5.deleteAnnualSubmission.model.request
 
 import api.models.domain.{BusinessId, Nino, TaxYear}
 
-trait DeleteAnnualSubmissionRequestData {
-  def nino: Nino
-
-  def businessId: BusinessId
-
-  def taxYear: TaxYear
-}
+case class DeleteAnnualSubmissionRequestData(nino: Nino, businessId: BusinessId, taxYear: TaxYear)

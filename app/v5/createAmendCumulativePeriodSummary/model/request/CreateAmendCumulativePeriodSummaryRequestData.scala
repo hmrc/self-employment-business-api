@@ -19,21 +19,14 @@ package v5.createAmendCumulativePeriodSummary.model.request
 import api.models.domain.{BusinessId, Nino, TaxYear}
 import play.api.libs.json.JsValue
 
-sealed trait CreateAmendCumulativePeriodSummaryRequestData {
-  val nino: Nino
-  def businessId: BusinessId
-  def taxYear: TaxYear
-  def body: CreateAmendCumulativePeriodSummaryRequestBody
-}
+case class CreateAmendCumulativePeriodSummaryRequestData(
+    nino: Nino,
+    businessId: BusinessId,
+    taxYear: TaxYear,
+    body: CreateAmendCumulativePeriodSummaryRequestBody
+)
 
 object CreateAmendCumulativePeriodSummaryRequestData {
 
   def rawTaxYear(body: JsValue): Option[String] = (body \ "periodDates" \ "periodEndDate").asOpt[String]
 }
-
-case class Def1_CreateAmendCumulativePeriodSummaryRequestData(
-    nino: Nino,
-    businessId: BusinessId,
-    taxYear: TaxYear,
-    body: Def1_CreateAmendCumulativePeriodSummaryRequestBody
-) extends CreateAmendCumulativePeriodSummaryRequestData

@@ -22,9 +22,8 @@ import api.models.domain.{BusinessId, Nino, TaxYear}
 import api.models.errors.*
 import api.models.outcomes.ResponseWrapper
 import api.services.{ServiceOutcome, ServiceSpec}
-import v5.retrieveCumulativePeriodSummary.def1.model.request.Def1_RetrieveCumulativePeriodSummaryRequestData
-import v5.retrieveCumulativePeriodSummary.def1.model.response.{Def1_RetrieveCumulativePeriodSummaryResponse, Def1_Retrieve_PeriodDates}
-import v5.retrieveCumulativePeriodSummary.model.response.RetrieveCumulativePeriodSummaryResponse
+import v5.retrieveCumulativePeriodSummary.model.request.RetrieveCumulativePeriodSummaryRequestData
+import v5.retrieveCumulativePeriodSummary.model.response.{RetrieveCumulativePeriodSummaryResponse, Retrieve_PeriodDates}
 
 import scala.concurrent.Future
 
@@ -35,14 +34,14 @@ class RetrieveCumulativePeriodSummaryServiceSpec extends ServiceSpec {
   private val taxYear                         = TaxYear.fromMtd("2025-26")
   override implicit val correlationId: String = "X-123"
 
-  private val requestData = Def1_RetrieveCumulativePeriodSummaryRequestData(
+  private val requestData = RetrieveCumulativePeriodSummaryRequestData(
     nino = nino,
     businessId = businessId,
     taxYear = taxYear
   )
 
-  private val def1Response =
-    Def1_RetrieveCumulativePeriodSummaryResponse(Def1_Retrieve_PeriodDates("2025-07-08", "2025-09-10"), None, None, None)
+  private val cumulativeResponse =
+    RetrieveCumulativePeriodSummaryResponse(Retrieve_PeriodDates("2025-07-08", "2025-09-10"), None, None, None)
 
   trait Test extends MockRetrieveCumulativePeriodSummaryConnector with MockAppConfig {
     implicit val logContext: EndpointLogContext = EndpointLogContext("c", "ep")
@@ -50,15 +49,15 @@ class RetrieveCumulativePeriodSummaryServiceSpec extends ServiceSpec {
   }
 
   "retrievePeriodSummary()" when {
-    "given a def1 request" should {
+    "given a valid request" should {
 
-      "return a def1 response" in new Test {
+      "return a valid response" in new Test {
         MockRetrieveCumulativePeriodSummaryConnector
           .retrieveCumulativePeriodSummary(requestData)
-          .returns(Future.successful(Right(ResponseWrapper(correlationId, def1Response))))
+          .returns(Future.successful(Right(ResponseWrapper(correlationId, cumulativeResponse))))
 
         val result: ServiceOutcome[RetrieveCumulativePeriodSummaryResponse] = await(service.retrieveCumulativePeriodSummary(requestData))
-        result.shouldBe(Right(ResponseWrapper(correlationId, def1Response)))
+        result.shouldBe(Right(ResponseWrapper(correlationId, cumulativeResponse)))
       }
     }
   }

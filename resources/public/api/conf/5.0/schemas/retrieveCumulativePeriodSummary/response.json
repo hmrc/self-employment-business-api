@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "tax year 2025-26 onwards",
+  "description": "Retrieves a self-employment cumulative period summary.",
+  "type": "object",
+  "properties": {
+    "periodDates": {
+      "$ref": "../cumulativePeriodSummary/period_dates.json"
+    },
+    "periodIncome": {
+      "$ref": "../cumulativePeriodSummary/period_income.json"
+    },
+    "periodExpenses": {
+      "$ref": "../cumulativePeriodSummary/period_expenses.json"
+    },
+    "periodDisallowableExpenses": {
+      "$ref": "../cumulativePeriodSummary/period_disallowable_expenses.json"
+    }
+  },
+  "required": [
+    "periodDates"
+  ],
+  "additionalProperties": false
+}

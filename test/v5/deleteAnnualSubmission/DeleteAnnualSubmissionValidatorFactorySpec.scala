@@ -20,7 +20,6 @@ import api.config.MockAppConfig
 import api.controllers.validators.Validator
 import api.utils.UnitSpec
 import config.MockSeBusinessConfig
-import v5.deleteAnnualSubmission.def1.Def1_DeleteAnnualSubmissionValidator
 import v5.deleteAnnualSubmission.model.request.DeleteAnnualSubmissionRequestData
 
 class DeleteAnnualSubmissionValidatorFactorySpec extends UnitSpec with MockAppConfig with MockSeBusinessConfig {
@@ -38,7 +37,7 @@ class DeleteAnnualSubmissionValidatorFactorySpec extends UnitSpec with MockAppCo
         val result: Validator[DeleteAnnualSubmissionRequestData] =
           validatorFactory.validator(validNino, validBusinessId, taxYear = validTaxYear)
 
-        result shouldBe a[Def1_DeleteAnnualSubmissionValidator]
+        result shouldBe a[DeleteAnnualSubmissionValidator]
       }
     }
   }

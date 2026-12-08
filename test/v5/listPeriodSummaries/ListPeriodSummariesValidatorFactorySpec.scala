@@ -20,7 +20,6 @@ import api.config.MockAppConfig
 import api.controllers.validators.Validator
 import api.utils.UnitSpec
 import config.MockSeBusinessConfig
-import v5.listPeriodSummaries.def1.Def1_ListPeriodSummariesValidator
 import v5.listPeriodSummaries.model.request.ListPeriodSummariesRequestData
 
 class ListPeriodSummariesValidatorFactorySpec extends UnitSpec with MockAppConfig with MockSeBusinessConfig {
@@ -38,7 +37,7 @@ class ListPeriodSummariesValidatorFactorySpec extends UnitSpec with MockAppConfi
         val result: Validator[ListPeriodSummariesRequestData] =
           validatorFactory.validator(validNino, validBusinessId, validTaxYear)
 
-        result shouldBe a[Def1_ListPeriodSummariesValidator]
+        result shouldBe a[ListPeriodSummariesValidator]
       }
     }
   }

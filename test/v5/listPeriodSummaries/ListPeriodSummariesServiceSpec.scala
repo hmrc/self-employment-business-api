@@ -21,9 +21,8 @@ import api.models.domain.{BusinessId, Nino, TaxYear}
 import api.models.errors.*
 import api.models.outcomes.ResponseWrapper
 import api.services.ServiceSpec
-import v5.listPeriodSummaries.def1.model.request.Def1_ListPeriodSummariesRequestData
-import v5.listPeriodSummaries.def1.model.response.{Def1_ListPeriodSummariesResponse, Def1_PeriodDetails}
-import v5.listPeriodSummaries.model.response.ListPeriodSummariesResponse
+import v5.listPeriodSummaries.model.request.ListPeriodSummariesRequestData
+import v5.listPeriodSummaries.model.response.{ListPeriodSummariesResponse, PeriodDetails}
 
 import scala.concurrent.Future
 
@@ -34,9 +33,9 @@ class ListPeriodSummariesServiceSpec extends ServiceSpec {
   val taxYear: String                         = "2024-25"
   override implicit val correlationId: String = "X-123"
 
-  val response: ListPeriodSummariesResponse[Def1_PeriodDetails] = Def1_ListPeriodSummariesResponse(
+  val response: ListPeriodSummariesResponse[PeriodDetails] = ListPeriodSummariesResponse(
     Seq(
-      Def1_PeriodDetails(
+      PeriodDetails(
         "2020-01-01_2020-01-01",
         "2020-01-01",
         "2020-01-01"
@@ -44,13 +43,13 @@ class ListPeriodSummariesServiceSpec extends ServiceSpec {
       ))
   )
 
-  private val requestData = Def1_ListPeriodSummariesRequestData(
+  private val requestData = ListPeriodSummariesRequestData(
     nino = Nino(nino),
     businessId = BusinessId(businessId),
     taxYear = TaxYear.fromMtd(taxYear)
   )
 
-  private val requestDataForTys = Def1_ListPeriodSummariesRequestData(
+  private val requestDataForTys = ListPeriodSummariesRequestData(
     nino = Nino(nino),
     businessId = BusinessId(businessId),
     taxYear = TaxYear.fromMtd(taxYear)

@@ -17,12 +17,5 @@
 package v5.listPeriodSummaries.model.request
 
 import api.models.domain.{BusinessId, Nino, TaxYear}
-import v5.listPeriodSummaries.ListPeriodSummariesSchema
 
-trait ListPeriodSummariesRequestData {
-  def nino: Nino
-  def businessId: BusinessId
-  def taxYear: TaxYear
-
-  val schema: ListPeriodSummariesSchema
-}
+case class ListPeriodSummariesRequestData(nino: Nino, businessId: BusinessId, taxYear: TaxYear)

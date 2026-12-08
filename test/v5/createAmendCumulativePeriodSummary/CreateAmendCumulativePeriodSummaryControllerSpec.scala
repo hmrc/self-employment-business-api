@@ -27,10 +27,10 @@ import api.services.MockAuditService
 import play.api.Configuration
 import play.api.libs.json.JsValue
 import play.api.mvc.Result
-import v5.createAmendCumulativePeriodSummary.def1.model.request.CumulativePeriodSummaryFixture
+import v5.createAmendCumulativePeriodSummary.model.request.CumulativePeriodSummaryFixture
 import v5.createAmendCumulativePeriodSummary.model.request.{
-  Def1_CreateAmendCumulativePeriodSummaryRequestBody,
-  Def1_CreateAmendCumulativePeriodSummaryRequestData
+  CreateAmendCumulativePeriodSummaryRequestBody,
+  CreateAmendCumulativePeriodSummaryRequestData
 }
 
 import scala.concurrent.ExecutionContext.Implicits.global
@@ -48,11 +48,11 @@ class CreateAmendCumulativePeriodSummaryControllerSpec
   private val taxYear: String      = "2025-26"
   override val apiVersion: Version = Version5
 
-  private val requestBody: Def1_CreateAmendCumulativePeriodSummaryRequestBody =
-    requestMtdBodyJson.as[Def1_CreateAmendCumulativePeriodSummaryRequestBody]
+  private val requestBody: CreateAmendCumulativePeriodSummaryRequestBody =
+    requestMtdBodyJson.as[CreateAmendCumulativePeriodSummaryRequestBody]
 
   private val requestData =
-    Def1_CreateAmendCumulativePeriodSummaryRequestData(Nino(validNino), BusinessId(businessId), TaxYear.fromMtd(taxYear), requestBody)
+    CreateAmendCumulativePeriodSummaryRequestData(Nino(validNino), BusinessId(businessId), TaxYear.fromMtd(taxYear), requestBody)
 
   "handleRequest" should {
     "return a successful response with status 204 (No Content)" when {

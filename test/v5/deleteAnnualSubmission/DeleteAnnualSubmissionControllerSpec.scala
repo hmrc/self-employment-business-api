@@ -25,7 +25,7 @@ import config.MockSeBusinessConfig
 import play.api.Configuration
 import play.api.mvc.Result
 import v5.deleteAnnualSubmission
-import v5.deleteAnnualSubmission.def1.model.request.Def1_DeleteAnnualSubmissionRequestData
+import v5.deleteAnnualSubmission.model.request.DeleteAnnualSubmissionRequestData
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -39,7 +39,7 @@ class DeleteAnnualSubmissionControllerSpec
 
   private val taxYear: String    = "2019-20"
   private val businessId: String = "XAIS12345678910"
-  private val requestData        = Def1_DeleteAnnualSubmissionRequestData(Nino(validNino), BusinessId(businessId), TaxYear.fromMtd(taxYear))
+  private val requestData        = DeleteAnnualSubmissionRequestData(Nino(validNino), BusinessId(businessId), TaxYear.fromMtd(taxYear))
 
   "handleRequest" should {
     "return NoContent" when {

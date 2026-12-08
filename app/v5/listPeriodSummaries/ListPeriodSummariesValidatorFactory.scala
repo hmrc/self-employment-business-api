@@ -17,12 +17,11 @@
 package v5.listPeriodSummaries
 
 import api.controllers.validators.Validator
-import v5.listPeriodSummaries.def1.Def1_ListPeriodSummariesValidator
 import v5.listPeriodSummaries.model.request.ListPeriodSummariesRequestData
 
 class ListPeriodSummariesValidatorFactory {
 
   def validator(nino: String, businessId: String, taxYear: String): Validator[ListPeriodSummariesRequestData] =
-    new Def1_ListPeriodSummariesValidator(nino, businessId, taxYear)
+    new ListPeriodSummariesValidator(nino, businessId, taxYear)
 
 }
