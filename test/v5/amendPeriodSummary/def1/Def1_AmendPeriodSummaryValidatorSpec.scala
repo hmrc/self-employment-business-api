@@ -235,21 +235,6 @@ class Def1_AmendPeriodSummaryValidatorSpec extends UnitSpec with JsonErrorValida
         result shouldBe Left(ErrorWrapper(correlationId, PeriodIdFormatError))
       }
 
-      "given an invalid taxYear" in {
-        val result: Either[ErrorWrapper, AmendPeriodSummaryRequestData] =
-          validator(validNino, validBusinessId, validPeriodId, "invalid tax year", validBody()).validateAndWrapResult()
-
-        result shouldBe Left(ErrorWrapper(correlationId, TaxYearFormatError))
-      }
-
-      "an invalid tax year range is supplied" in {
-        val result: Either[ErrorWrapper, AmendPeriodSummaryRequestData] =
-          validator(validNino, validBusinessId, validPeriodId, "2023-25", validBody()).validateAndWrapResult()
-        result shouldBe Left(
-          ErrorWrapper(correlationId, RuleTaxYearRangeInvalidError)
-        )
-      }
-
       def test(error: MtdError)(body: JsValue, path: String): Unit = {
         s"given a bad value at $path returning $error" in {
 
@@ -366,13 +351,13 @@ class Def1_AmendPeriodSummaryValidatorSpec extends UnitSpec with JsonErrorValida
     "return multiple errors" when {
       "invalid parameters are supplied" in {
         val result: Either[ErrorWrapper, AmendPeriodSummaryRequestData] =
-          validator("invalid", "invalid", "invalid", "invalid", validBody()).validateAndWrapResult()
+          validator("invalid", "invalid", "invalid", validTaxYear, validBody()).validateAndWrapResult()
 
         result shouldBe Left(
           ErrorWrapper(
             correlationId,
             BadRequestError,
-            Some(List(BusinessIdFormatError, NinoFormatError, PeriodIdFormatError, TaxYearFormatError))
+            Some(List(BusinessIdFormatError, NinoFormatError, PeriodIdFormatError))
           )
         )
       }

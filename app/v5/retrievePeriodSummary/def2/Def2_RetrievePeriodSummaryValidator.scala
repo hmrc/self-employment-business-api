@@ -17,10 +17,11 @@
 package v5.retrievePeriodSummary.def2
 
 import api.controllers.validators.Validator
-import api.controllers.validators.resolvers.{ResolveBusinessId, ResolveDetailedTaxYear, ResolveNino}
+import api.controllers.validators.resolvers.{ResolveBusinessId, ResolveNino}
 import api.models.domain.TaxYear
-import api.models.errors.{InvalidTaxYearParameterError, MtdError, RuleTaxYearNotSupportedError}
+import api.models.errors.MtdError
 import cats.data.Validated
+import cats.data.Validated.Valid
 import cats.implicits.catsSyntaxTuple4Semigroupal
 import v5.retrievePeriodSummary.def2.model.request.Def2_RetrievePeriodSummaryRequestData
 import v5.retrievePeriodSummary.model.request.RetrievePeriodSummaryRequestData
@@ -29,19 +30,12 @@ import v5.validators.resolvers.ResolvePeriodId
 class Def2_RetrievePeriodSummaryValidator(nino: String, businessId: String, periodId: String, taxYear: String)
     extends Validator[RetrievePeriodSummaryRequestData] {
 
-  private val resolveTaxYear = ResolveDetailedTaxYear(
-    minimumTaxYear = TaxYear.ending(2024),
-    maximumTaxYear = Some(TaxYear.ending(2025)),
-    minError = InvalidTaxYearParameterError,
-    maxError = RuleTaxYearNotSupportedError
-  )
-
   def validate: Validated[Seq[MtdError], RetrievePeriodSummaryRequestData] = {
     (
       ResolveNino(nino),
       ResolveBusinessId(businessId),
       ResolvePeriodId(periodId, 1900, 2100),
-      resolveTaxYear(taxYear)
+      Valid(TaxYear.fromMtd(taxYear))
     ).mapN(Def2_RetrievePeriodSummaryRequestData.apply)
   }
 

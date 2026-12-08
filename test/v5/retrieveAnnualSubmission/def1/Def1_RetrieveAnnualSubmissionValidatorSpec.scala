@@ -65,28 +65,12 @@ class Def1_RetrieveAnnualSubmissionValidatorSpec extends UnitSpec with MockSeBus
       }
     }
 
-    "return TaxYearFormatError error" when {
-      "an invalid tax year is supplied" in {
-        val result: Either[ErrorWrapper, RetrieveAnnualSubmissionRequestData] = validator(validNino, validBusinessId, "20178").validateAndWrapResult()
-
-        result.shouldBe(Left(ErrorWrapper(correlationId, TaxYearFormatError)))
-      }
-    }
-
-    "return RuleTaxYearRangeInvalidError" when {
-      "an invalid tax year is supplied" in {
-        val result: Either[ErrorWrapper, RetrieveAnnualSubmissionRequestData] =
-          validator(validNino, validBusinessId, "2017-19").validateAndWrapResult()
-
-        result.shouldBe(Left(ErrorWrapper(correlationId, RuleTaxYearRangeInvalidError)))
-      }
-    }
-
     "return multiple errors" when {
       "request supplied has multiple errors" in {
-        val result: Either[ErrorWrapper, RetrieveAnnualSubmissionRequestData] = validator("A12344A", "Baked Beans", "20178").validateAndWrapResult()
+        val result: Either[ErrorWrapper, RetrieveAnnualSubmissionRequestData] =
+          validator("A12344A", "Baked Beans", validTaxYear).validateAndWrapResult()
 
-        result.shouldBe(Left(ErrorWrapper(correlationId, BadRequestError, Some(List(BusinessIdFormatError, NinoFormatError, TaxYearFormatError)))))
+        result.shouldBe(Left(ErrorWrapper(correlationId, BadRequestError, Some(List(BusinessIdFormatError, NinoFormatError)))))
       }
     }
   }

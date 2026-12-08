@@ -48,6 +48,13 @@ class Def2_RetrievePeriodSummaryValidatorSpec extends UnitSpec {
 
         result.shouldBe(Right(Def2_RetrievePeriodSummaryRequestData(parsedNino, parsedBusinessId, parsedPeriodId, parsedTaxYear)))
       }
+
+      "use an already resolved tax year without revalidating it" in {
+        Seq("2021-22", "2025-26").foreach { year =>
+          val result = validator(validNino, validBusinessId, validPeriodId, year).validateAndWrapResult()
+          result shouldBe Right(Def2_RetrievePeriodSummaryRequestData(parsedNino, parsedBusinessId, parsedPeriodId, TaxYear.fromMtd(year)))
+        }
+      }
     }
 
     "return a single error" when {
@@ -79,46 +86,19 @@ class Def2_RetrievePeriodSummaryValidatorSpec extends UnitSpec {
         result.shouldBe(Left(ErrorWrapper(correlationId, PeriodIdFormatError)))
       }
 
-      "given an invalid tax year" in {
-        val result: Either[ErrorWrapper, RetrievePeriodSummaryRequestData] =
-          validator(validNino, validBusinessId, validPeriodId, "invalid tax year").validateAndWrapResult()
-
-        result.shouldBe(Left(ErrorWrapper(correlationId, TaxYearFormatError)))
-      }
-
-      "given an invalid tax year range" in {
-        val result: Either[ErrorWrapper, RetrievePeriodSummaryRequestData] =
-          validator(validNino, validBusinessId, validPeriodId, "2023-25").validateAndWrapResult()
-
-        result.shouldBe(Left(ErrorWrapper(correlationId, RuleTaxYearRangeInvalidError)))
-      }
-
-      "a tax year 2025 or over is passed" in {
-        val result: Either[ErrorWrapper, RetrievePeriodSummaryRequestData] =
-          validator(validNino, validBusinessId, validPeriodId, "2025-26").validateAndWrapResult()
-
-        result.shouldBe(Left(ErrorWrapper(correlationId, RuleTaxYearNotSupportedError)))
-      }
-
-      "given a non-TYS tax year" in {
-        val result: Either[ErrorWrapper, RetrievePeriodSummaryRequestData] =
-          validator(validNino, validBusinessId, validPeriodId, "2021-22").validateAndWrapResult()
-
-        result.shouldBe(Left(ErrorWrapper(correlationId, InvalidTaxYearParameterError)))
-      }
     }
 
     "return multiple errors" when {
       "given invalid parameters" in {
         val result: Either[ErrorWrapper, RetrievePeriodSummaryRequestData] =
-          validator("invalid", "invalid", "invalid", "invalid").validateAndWrapResult()
+          validator("invalid", "invalid", "invalid", validTaxYear).validateAndWrapResult()
 
         result.shouldBe(
           Left(
             ErrorWrapper(
               correlationId,
               BadRequestError,
-              Some(List(BusinessIdFormatError, NinoFormatError, PeriodIdFormatError, TaxYearFormatError))
+              Some(List(BusinessIdFormatError, NinoFormatError, PeriodIdFormatError))
             )
           ))
       }

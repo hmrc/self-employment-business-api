@@ -18,7 +18,9 @@ package v5.retrieveAnnualSubmission
 
 import api.controllers.validators.{AlwaysErrorsValidator, Validator}
 import api.models.domain.{TaxYear, TaxYearPropertyCheckSupport}
+import api.models.errors.{RuleTaxYearNotSupportedError, RuleTaxYearRangeInvalidError, TaxYearFormatError}
 import api.utils.UnitSpec
+import cats.data.Validated.Invalid
 import config.MockSeBusinessConfig
 import org.scalatestplus.scalacheck.ScalaCheckDrivenPropertyChecks
 import v5.retrieveAnnualSubmission.def1.Def1_RetrieveAnnualSubmissionValidator
@@ -64,7 +66,12 @@ class RetrieveAnnualSubmissionValidatorFactorySpec
 
     "given a request where no valid schema could be determined" should {
       "return a validator returning the errors" in {
-        validatorFor("BAD_TAX_YEAR").shouldBe(an[AlwaysErrorsValidator])
+        Seq("BAD_TAX_YEAR" -> TaxYearFormatError, "2023-25" -> RuleTaxYearRangeInvalidError, "2016-17" -> RuleTaxYearNotSupportedError)
+          .foreach { case (year, error) =>
+            val result = validatorFor(year)
+            result shouldBe an[AlwaysErrorsValidator]
+            result.validate shouldBe Invalid(Seq(error))
+          }
       }
     }
   }

@@ -18,10 +18,10 @@ package v5.retrievePeriodSummary
 
 import api.controllers.validators.resolvers.ResolveTaxYear
 import api.models.domain.TaxYear
-import api.models.errors.MtdError
+import api.models.errors.{MtdError, RuleTaxYearNotSupportedError}
 import api.schema.DownstreamReadable
 import cats.data.Validated
-import cats.data.Validated.Valid
+import cats.data.Validated.{Invalid, Valid}
 import play.api.libs.json.Reads
 import v5.retrievePeriodSummary.model.response.{Def1_RetrievePeriodSummaryResponse, Def2_RetrievePeriodSummaryResponse, RetrievePeriodSummaryResponse}
 
@@ -41,13 +41,11 @@ object RetrievePeriodSummarySchema {
     val connectorReads: Reads[DownstreamResp] = Def2_RetrievePeriodSummaryResponse.reads
   }
 
-  def schemaFor(taxYearString: String): Validated[Seq[MtdError], RetrievePeriodSummarySchema] = {
-    ResolveTaxYear(taxYearString) andThen schemaFor
-  }
-
-  def schemaFor(taxYear: TaxYear): Validated[Seq[MtdError], RetrievePeriodSummarySchema] = {
-    if (taxYear <= TaxYear.fromMtd("2022-23")) Valid(Def1)
-    else Valid(Def2)
-  }
+  def schemaFor(taxYearString: String): Validated[Seq[MtdError], RetrievePeriodSummarySchema] =
+    ResolveTaxYear(taxYearString) andThen { taxYear =>
+      if (taxYear <= TaxYear.fromMtd("2022-23")) Valid(Def1)
+      else if (taxYear <= TaxYear.fromMtd("2024-25")) Valid(Def2)
+      else Invalid(Seq(RuleTaxYearNotSupportedError))
+    }
 
 }

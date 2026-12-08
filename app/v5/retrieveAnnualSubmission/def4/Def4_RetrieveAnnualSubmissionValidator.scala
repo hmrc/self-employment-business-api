@@ -17,9 +17,11 @@
 package v5.retrieveAnnualSubmission.def4
 
 import api.controllers.validators.Validator
-import api.controllers.validators.resolvers.{ResolveBusinessId, ResolveNino, ResolveTaxYear}
+import api.controllers.validators.resolvers.{ResolveBusinessId, ResolveNino}
+import api.models.domain.TaxYear
 import api.models.errors.MtdError
 import cats.data.Validated
+import cats.data.Validated.Valid
 import cats.implicits.*
 import v5.retrieveAnnualSubmission.def4.model.request.Def4_RetrieveAnnualSubmissionRequestData
 import v5.retrieveAnnualSubmission.model.request.RetrieveAnnualSubmissionRequestData
@@ -31,7 +33,7 @@ class Def4_RetrieveAnnualSubmissionValidator(nino: String, businessId: String, t
     (
       ResolveNino(nino),
       ResolveBusinessId(businessId),
-      ResolveTaxYear(taxYear)
+      Valid(TaxYear.fromMtd(taxYear))
     ).mapN(Def4_RetrieveAnnualSubmissionRequestData.apply)
 
 }

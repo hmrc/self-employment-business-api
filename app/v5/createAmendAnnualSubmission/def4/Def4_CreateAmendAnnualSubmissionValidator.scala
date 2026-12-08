@@ -17,12 +17,13 @@
 package v5.createAmendAnnualSubmission.def4
 
 import api.controllers.validators.Validator
-import api.controllers.validators.resolvers.{ResolveBusinessId, ResolveDetailedTaxYear, ResolveNino, ResolveNonEmptyJsonObject}
+import api.controllers.validators.resolvers.{ResolveBusinessId, ResolveNino, ResolveNonEmptyJsonObject}
+import api.models.domain.TaxYear
 import api.models.domain.ex.MtdNicExemption
 import api.models.errors.{Class4ExemptionReasonFormatError, MtdError}
 import cats.data.Validated
+import cats.data.Validated.Valid
 import cats.implicits.*
-import config.SeBusinessConfig
 import play.api.libs.json.*
 import v5.createAmendAnnualSubmission.def4.Def4_CreateAmendAnnualSubmissionRulesValidator.validateBusinessRules
 import v5.createAmendAnnualSubmission.model.request.{CreateAmendAnnualSubmissionRequestData, Def4_CreateAmendAnnualSubmissionRequestData}
@@ -36,15 +37,12 @@ class Def4_CreateAmendAnnualSubmissionValidator(
 
   private val resolveJson = new ResolveNonEmptyJsonObject[request.Def4_CreateAmendAnnualSubmissionRequestBody]()
 
-  private val resolveTaxYear =
-    ResolveDetailedTaxYear(minimumTaxYear = SeBusinessConfig.minimumTaxYear)
-
   def validate: Validated[Seq[MtdError], CreateAmendAnnualSubmissionRequestData] =
     validateClass4ExemptionReasonEnum andThen { _ =>
       (
         ResolveNino(nino),
         ResolveBusinessId(businessId),
-        resolveTaxYear(taxYear),
+        Valid(TaxYear.fromMtd(taxYear)),
         resolveJson(body)
       ).mapN(Def4_CreateAmendAnnualSubmissionRequestData.apply) andThen validateBusinessRules
     }

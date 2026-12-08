@@ -62,7 +62,7 @@ object RetrieveAnnualSubmissionSchema {
   def schemaFor(taxYear: String): Validated[Seq[MtdError], RetrieveAnnualSubmissionSchema] =
     resolveTaxYear(taxYear) andThen schemaFor
 
-  def schemaFor(taxYear: TaxYear): Validated[Seq[MtdError], RetrieveAnnualSubmissionSchema] =
+  private def schemaFor(taxYear: TaxYear): Validated[Seq[MtdError], RetrieveAnnualSubmissionSchema] =
     if (taxYear >= TaxYear.fromMtd("2026-27")) Valid(Def4)
     else if (taxYear == TaxYear.fromMtd("2025-26")) Valid(Def3)
     else if (taxYear == TaxYear.fromMtd("2024-25")) Valid(Def2)

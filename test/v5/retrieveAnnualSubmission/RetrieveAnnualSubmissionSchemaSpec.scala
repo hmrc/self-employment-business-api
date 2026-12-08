@@ -34,11 +34,11 @@ class RetrieveAnnualSubmissionSchemaSpec extends UnitSpec with ScalaCheckDrivenP
       }
 
       "use Def2 for tax year 2024-25" in {
-        schemaFor(TaxYear.fromMtd("2024-25")).shouldBe(Valid(Def2))
+        schemaFor("2024-25").shouldBe(Valid(Def2))
       }
 
       "use Def3 for tax years 2025-26" in {
-        schemaFor(TaxYear.fromMtd("2025-26")).shouldBe(Valid(Def3))
+        schemaFor("2025-26").shouldBe(Valid(Def3))
       }
 
       "use Def4 for tax years from 2026-27 onwards" in {

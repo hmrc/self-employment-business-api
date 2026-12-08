@@ -18,9 +18,10 @@ package v5.createAmendAnnualSubmission
 
 import api.controllers.validators.Validator
 import api.controllers.validators.common.InvalidResultValidator
-import api.models.domain.TaxYear
-import api.models.errors.{RuleIncorrectOrEmptyBodyError, TaxYearFormatError}
+import api.models.errors.RuleIncorrectOrEmptyBodyError
+import cats.data.Validated.{Invalid, Valid}
 import play.api.libs.json.{JsObject, JsValue}
+import v5.createAmendAnnualSubmission.CreateAmendAnnualSubmissionSchema.{Def1, Def2, Def3, Def4}
 import v5.createAmendAnnualSubmission.def1.Def1_CreateAmendAnnualSubmissionValidator
 import v5.createAmendAnnualSubmission.def2.Def2_CreateAmendAnnualSubmissionValidator
 import v5.createAmendAnnualSubmission.def3.Def3_CreateAmendAnnualSubmissionValidator
@@ -28,36 +29,21 @@ import v5.createAmendAnnualSubmission.def4.Def4_CreateAmendAnnualSubmissionValid
 import v5.createAmendAnnualSubmission.model.request.CreateAmendAnnualSubmissionRequestData
 
 import javax.inject.Singleton
-import scala.math.Ordering.Implicits.infixOrderingOps
 
 @Singleton
 class CreateAmendAnnualSubmissionValidatorFactory {
 
-  private val def2TaxYearApplicableFrom = TaxYear.fromMtd("2024-25")
-
-  private val def3TaxYearApplicableFrom = TaxYear.fromMtd("2025-26")
-
   private val emptyBodyValidator = InvalidResultValidator[CreateAmendAnnualSubmissionRequestData](RuleIncorrectOrEmptyBodyError)
-
-  private val invalidTaxYearValidator =
-    InvalidResultValidator[CreateAmendAnnualSubmissionRequestData](TaxYearFormatError)
 
   def validator(nino: String, businessId: String, taxYear: String, body: JsValue): Validator[CreateAmendAnnualSubmissionRequestData] = {
 
-    if (body == JsObject.empty) emptyBodyValidator
-    else {
-      TaxYear.maybeFromMtd(taxYear) match {
-        case Some(ty) if ty < def2TaxYearApplicableFrom =>
-          new Def1_CreateAmendAnnualSubmissionValidator(nino, businessId, taxYear, body)
-        case Some(ty) if ty == def3TaxYearApplicableFrom =>
-          new Def3_CreateAmendAnnualSubmissionValidator(nino, businessId, taxYear, body)
-        case Some(ty) if ty > def3TaxYearApplicableFrom =>
-          new Def4_CreateAmendAnnualSubmissionValidator(nino, businessId, taxYear, body)
-        case Some(_) =>
-          new Def2_CreateAmendAnnualSubmissionValidator(nino, businessId, taxYear, body)
-        case None =>
-          invalidTaxYearValidator
-      }
+    CreateAmendAnnualSubmissionSchema.schemaFor(taxYear) match {
+      case Invalid(errors)                    => Validator.returningErrors(errors)
+      case Valid(_) if body == JsObject.empty => emptyBodyValidator
+      case Valid(Def1)                        => new Def1_CreateAmendAnnualSubmissionValidator(nino, businessId, taxYear, body)
+      case Valid(Def2)                        => new Def2_CreateAmendAnnualSubmissionValidator(nino, businessId, taxYear, body)
+      case Valid(Def3)                        => new Def3_CreateAmendAnnualSubmissionValidator(nino, businessId, taxYear, body)
+      case Valid(Def4)                        => new Def4_CreateAmendAnnualSubmissionValidator(nino, businessId, taxYear, body)
     }
   }
 
