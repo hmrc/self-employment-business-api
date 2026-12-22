@@ -78,6 +78,7 @@ class DeleteAnnualSubmissionControllerIfsISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().delete())
         response.status shouldBe Status.NO_CONTENT
         response.body shouldBe ""
+        response.header("Content-Type") shouldBe None
         response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
@@ -95,6 +96,7 @@ class DeleteAnnualSubmissionControllerIfsISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().delete())
         response.status shouldBe Status.NO_CONTENT
         response.body shouldBe ""
+        response.header("Content-Type") shouldBe None
         response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
@@ -124,6 +126,7 @@ class DeleteAnnualSubmissionControllerIfsISpec extends IntegrationBaseSpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -153,6 +156,8 @@ class DeleteAnnualSubmissionControllerIfsISpec extends IntegrationBaseSpec {
           val response: WSResponse = await(request().delete())
           response.status shouldBe expectedStatus
           response.json shouldBe Json.toJson(expectedBody)
+          response.header("Content-Type") shouldBe Some("application/json")
+          response.header("X-CorrelationId").nonEmpty shouldBe true
         }
       }
 

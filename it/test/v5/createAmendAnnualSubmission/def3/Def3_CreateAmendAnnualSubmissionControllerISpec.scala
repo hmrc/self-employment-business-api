@@ -70,6 +70,7 @@ class Def3_CreateAmendAnnualSubmissionControllerISpec
         response.json shouldBe Json.toJson(BadRequestError)
         response.status shouldBe BAD_REQUEST
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -96,6 +97,7 @@ class Def3_CreateAmendAnnualSubmissionControllerISpec
             response.json shouldBe Json.toJson(expectedBody)
             response.status shouldBe expectedStatus
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

@@ -31,7 +31,7 @@ class ListPeriodSummariesController @Inject() (val authService: EnrolmentsAuthSe
                                                validatorFactory: ListPeriodSummariesValidatorFactory,
                                                service: ListPeriodSummariesService,
                                                cc: ControllerComponents,
-                                               idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
+                                               val idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 
   implicit val endpointLogContext: EndpointLogContext =
