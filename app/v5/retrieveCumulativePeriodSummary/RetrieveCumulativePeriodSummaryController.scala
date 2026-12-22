@@ -31,7 +31,7 @@ class RetrieveCumulativePeriodSummaryController @Inject() (val authService: Enro
                                                            validatorFactory: RetrieveCumulativePeriodSummaryValidatorFactory,
                                                            service: RetrieveCumulativePeriodSummaryService,
                                                            cc: ControllerComponents,
-                                                           idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
+                                                           val idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 
   implicit val endpointLogContext: EndpointLogContext =

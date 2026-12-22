@@ -34,7 +34,7 @@ class CreatePeriodSummaryController @Inject() (val authService: EnrolmentsAuthSe
                                                service: CreatePeriodSummaryService,
                                                auditService: AuditService,
                                                cc: ControllerComponents,
-                                               idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
+                                               val idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 
   implicit val endpointLogContext: EndpointLogContext =

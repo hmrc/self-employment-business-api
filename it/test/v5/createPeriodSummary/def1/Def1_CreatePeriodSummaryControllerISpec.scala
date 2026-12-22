@@ -45,6 +45,7 @@ class Def1_CreatePeriodSummaryControllerISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().post(requestBodyJson))
         response.status shouldBe OK
         response.json shouldBe responseBody
+        response.header("Content-Type") shouldBe Some("application/json")
         response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
@@ -61,6 +62,8 @@ class Def1_CreatePeriodSummaryControllerISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().post(requestBodyJson))
         response.status shouldBe BAD_REQUEST
         response.json shouldBe Json.toJson(NinoFormatError)
+        response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "given an invalid business id" in new Test {
@@ -74,6 +77,8 @@ class Def1_CreatePeriodSummaryControllerISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().post(requestBodyJson))
         response.status shouldBe BAD_REQUEST
         response.json shouldBe Json.toJson(BusinessIdFormatError)
+        response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "given an invalid Start date" in new Test {
@@ -100,6 +105,8 @@ class Def1_CreatePeriodSummaryControllerISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().post(requestBodyJson))
         response.status shouldBe BAD_REQUEST
         response.json shouldBe Json.toJson(StartDateFormatError)
+        response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "given an invalid End date" in new Test {
@@ -126,6 +133,8 @@ class Def1_CreatePeriodSummaryControllerISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().post(requestBodyJson))
         response.status shouldBe BAD_REQUEST
         response.json shouldBe Json.toJson(EndDateFormatError.withPath("periodDates/periodEndDate"))
+        response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "given an end date which is before the provided start date" in new Test {
@@ -152,6 +161,8 @@ class Def1_CreatePeriodSummaryControllerISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().post(requestBodyJson))
         response.status shouldBe BAD_REQUEST
         response.json shouldBe Json.toJson(RuleEndBeforeStartDateError)
+        response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "given a single invalid amount" in new Test {
@@ -213,6 +224,8 @@ class Def1_CreatePeriodSummaryControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe BAD_REQUEST
         response.json shouldBe Json.toJson(
           ValueFormatError.forPathAndRange("/periodDisallowableExpenses/professionalFeesDisallowable", "-99999999999.99", "99999999999.99"))
+        response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "multiple invalid amounts are provided" in new Test {
@@ -281,6 +294,8 @@ class Def1_CreatePeriodSummaryControllerISpec extends IntegrationBaseSpec {
               "/periodDisallowableExpenses/adminCostsDisallowable",
               "/periodDisallowableExpenses/professionalFeesDisallowable"
             )))
+        response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "given an empty body" in new Test {
@@ -294,6 +309,8 @@ class Def1_CreatePeriodSummaryControllerISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().post(requestBodyJson))
         response.status shouldBe BAD_REQUEST
         response.json shouldBe Json.toJson(RuleIncorrectOrEmptyBodyError)
+        response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       s"given a body missing mandatory fields" in new Test {
@@ -313,6 +330,8 @@ class Def1_CreatePeriodSummaryControllerISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().post(requestBodyJson))
         response.status shouldBe BAD_REQUEST
         response.json shouldBe Json.toJson(RuleIncorrectOrEmptyBodyError.copy(paths = Some(List("/periodDates/periodStartDate"))))
+        response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -329,6 +348,8 @@ class Def1_CreatePeriodSummaryControllerISpec extends IntegrationBaseSpec {
           val response: WSResponse = await(request().post(requestBodyJson))
           response.status shouldBe expectedStatus
           response.json shouldBe Json.toJson(expectedBody)
+          response.header("Content-Type") shouldBe Some("application/json")
+          response.header("X-CorrelationId").nonEmpty shouldBe true
         }
       }
 

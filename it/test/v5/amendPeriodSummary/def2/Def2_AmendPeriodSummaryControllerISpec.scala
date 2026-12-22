@@ -51,6 +51,7 @@ class Def2_AmendPeriodSummaryControllerISpec extends IntegrationBaseSpec with Js
 
         val response: WSResponse = await(request().put(requestBodyJson))
         response.status shouldBe NO_CONTENT
+        response.header("Content-Type") shouldBe None
         response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
@@ -82,6 +83,8 @@ class Def2_AmendPeriodSummaryControllerISpec extends IntegrationBaseSpec with Js
             val response: WSResponse = await(request().put(requestBody))
             response.json shouldBe Json.toJson(expectedBody)
             response.status shouldBe expectedStatus
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -134,6 +137,8 @@ class Def2_AmendPeriodSummaryControllerISpec extends IntegrationBaseSpec with Js
             val response: WSResponse = await(request().put(requestBodyJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

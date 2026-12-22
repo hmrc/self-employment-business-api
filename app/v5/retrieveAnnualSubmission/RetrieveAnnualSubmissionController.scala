@@ -31,7 +31,7 @@ class RetrieveAnnualSubmissionController @Inject() (val authService: EnrolmentsA
                                                     validatorFactory: RetrieveAnnualSubmissionValidatorFactory,
                                                     service: RetrieveAnnualSubmissionService,
                                                     cc: ControllerComponents,
-                                                    idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
+                                                    val idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 
   implicit val endpointLogContext: EndpointLogContext =

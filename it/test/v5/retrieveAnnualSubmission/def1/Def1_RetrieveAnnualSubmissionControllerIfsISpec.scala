@@ -71,6 +71,7 @@ class Def1_RetrieveAnnualSubmissionControllerIfsISpec extends IntegrationBaseSpe
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -99,6 +100,7 @@ class Def1_RetrieveAnnualSubmissionControllerIfsISpec extends IntegrationBaseSpe
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

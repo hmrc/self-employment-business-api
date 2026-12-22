@@ -52,6 +52,7 @@ class Def1_CreateAmendAnnualSubmissionControllerISpec
 
         val response: WSResponse = await(request().put(requestBodyJson))
         response.status shouldBe NO_CONTENT
+        response.header("Content-Type") shouldBe None
         response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
@@ -68,6 +69,7 @@ class Def1_CreateAmendAnnualSubmissionControllerISpec
 
         val response: WSResponse = await(request().put(requestBodyJson))
         response.status shouldBe NO_CONTENT
+        response.header("Content-Type") shouldBe None
         response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
@@ -82,6 +84,8 @@ class Def1_CreateAmendAnnualSubmissionControllerISpec
         val response: WSResponse = await(request().addHttpHeaders(("Content-Type", "application/json")).put("{ badJson }"))
         response.json shouldBe Json.toJson(BadRequestError)
         response.status shouldBe BAD_REQUEST
+        response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -108,6 +112,8 @@ class Def1_CreateAmendAnnualSubmissionControllerISpec
             val response: WSResponse = await(request().put(requestBody))
             response.json shouldBe Json.toJson(expectedBody)
             response.status shouldBe expectedStatus
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -209,6 +215,7 @@ class Def1_CreateAmendAnnualSubmissionControllerISpec
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedError)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
